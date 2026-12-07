@@ -113,6 +113,7 @@ const jsonLd = {
                 {services.map((s) => <li><a href={`/${s.slug}`}>{s.nav}</a></li>)}
               </ul>
             </li>
+            <li><a href="/pricing" aria-current={isCurrent('/pricing') ? 'page' : undefined}>Pricing</a></li>
             <li><a href="/nonprofits" aria-current={isCurrent('/nonprofits') ? 'page' : undefined}>Nonprofits</a></li>
             <li><a href="/about" aria-current={isCurrent('/about') ? 'page' : undefined}>About</a></li>
             <li><a href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a></li>
@@ -141,7 +142,7 @@ const jsonLd = {
         </div>
         <div>
           <p class="foot-h">Services</p>
-          <p>{services.map((s) => <><a href={`/${s.slug}`}>{s.nav}</a><br /></>)}<a href="/nonprofits">Nonprofit IT</a></p>
+          <p>{services.map((s) => <><a href={`/${s.slug}`}>{s.nav}</a><br /></>)}<a href="/nonprofits">Nonprofit IT</a><br /><a href="/pricing">Pricing</a></p>
         </div>
         <div>
           <p class="foot-h">Hours</p>

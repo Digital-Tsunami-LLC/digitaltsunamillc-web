@@ -1,0 +1,35 @@
+// Managed IT pricing used by the "Get Your Price" calculator (/pricing) and the VoIP page.
+// All prices are USD per month on an annual agreement. Change a number here and the site updates.
+
+export const pricing = {
+  // Managed units = computers (Windows/Mac/Chromebook laptops, desktops, Windows tablets)
+  //               + servers + cloud services (each Microsoft 365 / Google Workspace tenant).
+  remoteRate: 125.0,          // per managed unit, remote support
+  volumeRate: 115.0,          // per managed unit when the count is above volumeThreshold (remote)
+  volumeThreshold: 30,        // more than 30 managed units -> volumeRate on every unit
+  onsiteRate: 150.0,          // per managed unit when onsite support is included
+  cloudAlwaysRemote: true,    // cloud services stay at the remote rate even with onsite support
+  minimumUnits: 5,            // billed for at least 5 managed units
+
+  addOns: {
+    antivirus: { label: 'Live anti-virus', price: 3.85, per: 'Windows device' },        // Windows PCs + servers; not available for Mac/Chromebook
+    training: { label: 'Security awareness training & monthly phishing tests', price: 4.5, per: 'user' },
+    voip: { label: 'Cloud VoIP phone system', price: 19.99, per: 'seat' },
+  },
+
+  setupFee: 0,                // onboarding currently waived
+  setupFeeNote: 'Onboarding fee currently waived',
+};
+
+export const included = [
+  'Microsoft 365 managed to Microsoft best practices for accounts and access',
+  'User account setup and disabling',
+  'SharePoint setup and management',
+  'Active Directory management, including user accounts',
+  'Wi-Fi configuration and management',
+  'Scan to email, and scan to folder (with a server)',
+  'Microsoft 365 add-ons as needed',
+  'AI integration for Microsoft 365 (limited)',
+];
+
+export const onsiteCounties = ['Indian River', 'St. Lucie', 'Martin', 'Palm Beach', 'Broward'];

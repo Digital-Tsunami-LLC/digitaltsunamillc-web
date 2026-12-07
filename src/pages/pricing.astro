@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { pricing, included, onsiteCounties } from '../data/pricing.js';
+const p = pricing;
+const money = (n) => `$${n.toFixed(2)}`;
+---
+<Base title="Get Your Price: Managed IT Pricing" description="See what managed IT support costs for your business. Enter your devices and users to get an estimated monthly price on an annual agreement. No sales call needed." breadcrumbs={[{ name: 'Pricing', url: '/pricing' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Transparent pricing</p>
+      <h1>Get your managed IT price in two minutes</h1>
+      <p class="lead">No sales call needed. Tell us about your office and see your estimated monthly cost on an annual agreement, with onboarding currently waived.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <form id="quote" class="lead-form calc" name="pricing-quote" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="pricing-quote" />
+          <input type="hidden" name="subject" value="Pricing estimate from digitaltsunamillc.com (%{submissionId})" />
+          <input type="hidden" name="estimate_monthly" value="" />
+          <input type="hidden" name="estimate_annual" value="" />
+          <input type="hidden" name="estimate_breakdown" value="" />
+          <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
+
+          <fieldset>
+            <legend><span class="step">1</span> Is your organization a nonprofit?</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="nonprofit" value="No" checked /> No, we're a business</label>
+              <label class="choice"><input type="radio" name="nonprofit" value="Yes" /> Yes, we're a nonprofit</label>
+            </div>
+          </fieldset>
+
+          <div id="np-msg" class="np-msg" hidden>
+            <h3>Nonprofits receive special pricing</h3>
+            <p>We offer discounted support for nonprofit organizations, so pricing is tailored to each one. Tell us about your organization and we'll send you a quote.</p>
+            <a class="btn" href="/contact?service=nonprofits">Request nonprofit pricing</a>
+          </div>
+
+          <div id="biz">
+            <fieldset>
+              <legend><span class="step">2</span> What do you need managed?</legend>
+              <div class="row-2">
+                <div class="field"><label for="q-win">Windows computers &amp; tablets</label><input id="q-win" name="windows_computers" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
+                <div class="field"><label for="q-mac">Mac or Chromebook computers</label><input id="q-mac" name="mac_chromebook_computers" type="number" min="0" step="1" value="0" inputmode="numeric" /></div>
+              </div>
+              <div class="row-2">
+                <div class="field"><label for="q-srv">Servers</label><input id="q-srv" name="servers" type="number" min="0" step="1" value="0" inputmode="numeric" /></div>
+                <div class="field"><label for="q-cloud">Cloud services <span class="hint">(Microsoft 365 or Google Workspace accounts)</span></label><input id="q-cloud" name="cloud_services" type="number" min="0" step="1" value="1" inputmode="numeric" /></div>
+              </div>
+              <div class="field">
+                <label class="choice"><input id="q-onsite" type="checkbox" name="onsite_support" value="Yes" /> Include onsite support</label>
+                <p class="hint">Available in {onsiteCounties.join(', ')} Counties, Florida. Without it, all support is remote.</p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span class="step">3</span> Add-ons <span class="hint">(optional)</span></legend>
+              <label class="choice addon"><input id="q-av" type="checkbox" name="antivirus" value="Yes" /> <span><strong>Live anti-virus</strong>, {money(p.addOns.antivirus.price)} per Windows device. Not available for Macs or Chromebooks.</span></label>
+              <label class="choice addon"><input id="q-train" type="checkbox" name="security_training" value="Yes" /> <span><strong>Security awareness training</strong> with monthly phishing tests, {money(p.addOns.training.price)} per user.</span></label>
+              <div class="field indent" id="users-wrap" hidden><label for="q-users">Number of users to train</label><input id="q-users" name="users" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
+              <label class="choice addon"><input id="q-voip" type="checkbox" name="voip" value="Yes" /> <span><strong>Cloud VoIP phone system</strong>, {money(p.addOns.voip.price)} per seat. <a href="/voip">Learn more</a></span></label>
+              <div class="field indent" id="seats-wrap" hidden><label for="q-seats">Phone seats</label><input id="q-seats" name="voip_seats" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span class="step">4</span> Where should we send your estimate?</legend>
+              <div class="row-2">
+                <div class="field"><label for="q-name">Your name <span class="req">*</span></label><input id="q-name" name="name" type="text" autocomplete="name" required /></div>
+                <div class="field"><label for="q-org">Company <span class="req">*</span></label><input id="q-org" name="organization" type="text" autocomplete="organization" required /></div>
+              </div>
+              <div class="row-2">
+                <div class="field"><label for="q-email">Email <span class="req">*</span></label><input id="q-email" name="email" type="email" autocomplete="email" required /></div>
+                <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" /></div>
+              </div>
+            </fieldset>
+            <p id="q-error" class="form-error" role="alert" hidden></p>
+            <button class="btn" type="submit">See my price</button>
+            <p class="note" style="margin-top:1rem">Your estimate appears instantly and a copy goes to our team. See our <a href="/privacy">privacy notice</a>.</p>
+          </div>
+        </form>
+
+        <div id="result" class="result" hidden tabindex="-1" aria-live="polite">
+          <p class="eyebrow">Your estimate</p>
+          <p class="result-total"><span id="r-monthly"></span><small>/month</small></p>
+          <p class="result-sub"><span id="r-annual"></span> per year on an annual agreement · {p.setupFeeNote}</p>
+          <table class="breakdown"><tbody id="r-lines"></tbody></table>
+          <p class="note">This is an estimate based on your answers. We confirm your final price after a free network evaluation.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/contact?service=managed-it">Book my free evaluation</a>
+            <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
+          </div>
+          <p class="note"><a href="#" id="r-edit">Change my answers</a></p>
+        </div>
+      </div>
+
+      <aside class="aside-card">
+        <h3>How pricing works</h3>
+        <ul class="contact-list">
+          <li><strong>Remote support</strong>{money(p.remoteRate)} per device per month</li>
+          <li><strong>More than {p.volumeThreshold} devices</strong>{money(p.volumeRate)} per device per month</li>
+          <li><strong>With onsite support</strong>{money(p.onsiteRate)} per device per month</li>
+          <li><strong>Servers &amp; cloud services</strong>Priced the same as devices</li>
+          <li><strong>Minimum</strong>{p.minimumUnits} devices, servers or cloud services</li>
+          <li><strong>Onboarding</strong>{p.setupFee === 0 ? 'Currently waived' : money(p.setupFee)}</li>
+        </ul>
+        <h3>What's included</h3>
+        <ul class="ticks small">
+          {included.map((i) => <li>{i}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <script define:vars={{ p }}>
+    const f = document.getElementById('quote');
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => Math.max(0, Math.floor(Number($(id).value) || 0));
+    const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+    function toggle() {
+      const np = f.querySelector('input[name="nonprofit"]:checked').value === 'Yes';
+      $('np-msg').hidden = !np; $('biz').hidden = np;
+      $('users-wrap').hidden = !$('q-train').checked;
+      $('seats-wrap').hidden = !$('q-voip').checked;
+    }
+    f.addEventListener('change', toggle); toggle();
+
+    function calc() {
+      const win = num('q-win'), mac = num('q-mac'), srv = num('q-srv'), cloud = num('q-cloud');
+      const onsite = $('q-onsite').checked;
+      const units = win + mac + srv + cloud;
+      const lines = [];
+      let total = 0;
+      const add = (label, qty, rate) => { const amt = qty * rate; total += amt; lines.push([label, qty, rate, amt]); };
+
+      if (onsite) {
+        const local = win + mac + srv;
+        const localRate = p.onsiteRate;
+        const cloudRate = p.cloudAlwaysRemote ? p.remoteRate : p.onsiteRate;
+        if (win + mac) add('Computers, onsite + remote support', win + mac, localRate);
+        if (srv) add('Servers, onsite + remote support', srv, localRate);
+        if (cloud) add('Cloud services (Microsoft 365 / Google Workspace)', cloud, cloudRate);
+        if (units < p.minimumUnits) add(`Minimum of ${p.minimumUnits} managed units`, p.minimumUnits - units, localRate);
+      } else {
+        const rate = units > p.volumeThreshold ? p.volumeRate : p.remoteRate;
+        const tag = units > p.volumeThreshold ? ` (volume rate, over ${p.volumeThreshold})` : '';
+        if (win + mac) add('Computers, remote support' + tag, win + mac, rate);
+        if (srv) add('Servers, remote support' + tag, srv, rate);
+        if (cloud) add('Cloud services (Microsoft 365 / Google Workspace)' + tag, cloud, rate);
+        if (units < p.minimumUnits) add(`Minimum of ${p.minimumUnits} managed units`, p.minimumUnits - units, rate);
+      }
+      if ($('q-av').checked && win + srv) add('Live anti-virus (Windows computers + servers)', win + srv, p.addOns.antivirus.price);
+      if ($('q-train').checked && num('q-users')) add('Security training & phishing tests (users)', num('q-users'), p.addOns.training.price);
+      if ($('q-voip').checked && num('q-seats')) add('Cloud VoIP phone seats', num('q-seats'), p.addOns.voip.price);
+      if (p.setupFee) add('Onboarding (one-time, shown monthly)', 1, p.setupFee / 12);
+      total = Math.round(total * 100) / 100;
+      return { total, lines };
+    }
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('q-error');
+      const missing = ['q-name', 'q-org', 'q-email'].filter((id) => !$(id).value.trim());
+      if (missing.length || !$('q-email').checkValidity()) {
+        err.textContent = 'Please enter your name, company and a valid email address so we can send your estimate.';
+        err.hidden = false; $(missing[0] || 'q-email').focus(); return;
+      }
+      if (num('q-win') + num('q-mac') + num('q-srv') + num('q-cloud') === 0) {
+        err.textContent = 'Enter at least one computer, server or cloud service.';
+        err.hidden = false; $('q-win').focus(); return;
+      }
+      err.hidden = true;
+      const { total, lines } = calc();
+      f.estimate_monthly.value = usd(total);
+      f.estimate_annual.value = usd(total * 12);
+      f.estimate_breakdown.value = lines.map(([l, q, r, a]) => `${l}: ${q} x ${usd(r)} = ${usd(a)}`).join('\n');
+
+      $('r-monthly').textContent = usd(total);
+      $('r-annual').textContent = usd(total * 12);
+      $('r-lines').innerHTML = lines.map(([l, q, r, a]) =>
+        `<tr><td>${l}</td><td class="num">${q} × ${usd(r)}</td><td class="num">${usd(a)}</td></tr>`).join('') +
+        `<tr class="tot"><td>Estimated monthly total</td><td></td><td class="num">${usd(total)}</td></tr>`;
+
+      try {
+        await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+      } catch (_) { /* still show the estimate */ }
+      f.hidden = true; $('result').hidden = false; $('result').focus();
+      $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('r-edit').addEventListener('click', (e) => { e.preventDefault(); $('result').hidden = true; f.hidden = false; f.scrollIntoView({ behavior: 'smooth' }); });
+  </script>
+</Base>

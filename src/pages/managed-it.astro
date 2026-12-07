@@ -1,5 +1,7 @@
 ---
 import Service from '../layouts/Service.astro';
+import { pricing, included } from '../data/pricing.js';
+const m = (n) => `$${n.toFixed(2)}`;
 ---
 <Service
   slug="managed-it"
@@ -23,8 +25,22 @@ import Service from '../layouts/Service.astro';
     <div><h3>Vendor management</h3><p>We deal with your internet provider, phone carrier and software vendors so you don't have to.</p></div>
   </div>
 
-  <h2>Flexible agreements</h2>
-  <p>Every business is different, so our service agreements are too. Choose a flat monthly fee for predictable budgeting, or hourly support for smaller offices. Contracted clients get 24/7/365 support for urgent issues; standard support hours are Monday to Friday, 9:00 AM to 5:00 PM.</p>
+  <h2>Simple, published pricing</h2>
+  <p>One predictable monthly price per device on an annual agreement, with no surprise invoices:</p>
+  <ul class="ticks">
+    <li><strong>{m(pricing.remoteRate)}</strong> per device per month with remote support</li>
+    <li><strong>{m(pricing.volumeRate)}</strong> per device per month above {pricing.volumeThreshold} devices</li>
+    <li><strong>{m(pricing.onsiteRate)}</strong> per device per month with onsite support (Indian River, St. Lucie, Martin, Palm Beach and Broward Counties)</li>
+    <li>Servers and cloud services (Microsoft 365 or Google Workspace) priced the same as devices; minimum of {pricing.minimumUnits}</li>
+    <li>Onboarding currently waived</li>
+  </ul>
+  <p><a class="btn" href="/pricing">Get your exact estimate</a></p>
+  <p>Contracted clients get 24/7/365 support for urgent issues; standard support hours are Monday to Friday, 9:00 AM to 5:00 PM.</p>
+
+  <h2>What's included</h2>
+  <ul class="ticks">
+    {included.map((i) => <li>{i}</li>)}
+  </ul>
 
   <h2>Who it's for</h2>
   <ul class="ticks">

@@ -1,5 +1,7 @@
 ---
 import Service from '../layouts/Service.astro';
+import { pricing } from '../data/pricing.js';
+const seat = pricing.addOns.voip.price.toFixed(2);
 ---
 <Service
   slug="voip"
@@ -7,17 +9,30 @@ import Service from '../layouts/Service.astro';
   seoTitle="Business VoIP Phone Systems"
   description="Cloud VoIP phone systems for small businesses, set up remotely anywhere or installed onsite in the Treasure Coast and South Florida: desk phones, mobile apps, auto attendants, call routing and number porting."
   eyebrow="Cloud phones · Mobile apps · Real support"
-  lead="A modern phone system that follows your team anywhere, supported by the same team that runs your network."
+  lead={`A full-service cloud phone system for $${seat} per seat per month. Use a desk phone, a softphone app, or both, supported by the same team that runs your network.`}
 >
   <h2>Phones that just work</h2>
   <p>VoIP call quality depends on the network underneath it. Because we design and support networks too, we set up your phone system and the network it runs on together, so calls stay clear and nobody's left pointing fingers between the phone company and the IT company.</p>
 
   <div class="feature-list">
     <div><h3>Cloud phone systems</h3><p>No phone server in the closet. Lines, extensions and features managed in the cloud.</p></div>
-    <div><h3>Desk & mobile</h3><p>Desk phones in the office and an app on your mobile, with the same business number.</p></div>
+    <div><h3>Hard phones or softphones</h3><p>Desk phones in the office, a softphone app on your computer or mobile, or both, all on the same business number.</p></div>
     <div><h3>Auto attendant & call routing</h3><p>Menus, ring groups, hours-based routing and voicemail to email.</p></div>
     <div><h3>Number porting</h3><p>Keep your existing numbers when you switch, with a scheduled cutover.</p></div>
     <div><h3>Network readiness</h3><p>Quality-of-service settings so voice traffic always comes first.</p></div>
     <div><h3>Real support</h3><p>Installation, training and changes handled by our team, not a call center.</p></div>
+  </div>
+
+  <h2>One simple price</h2>
+  <div class="price-card">
+    <p class="price-big">${seat}<small>/seat/month</small></p>
+    <ul class="ticks">
+      <li>Full-service, cloud-based phone system</li>
+      <li>Hard phone (desk phone) or softphone (computer or mobile app)</li>
+      <li>Auto attendant, ring groups, call routing and voicemail to email</li>
+      <li>Number porting from your current carrier</li>
+      <li>Setup, training and ongoing changes handled by our team</li>
+    </ul>
+    <p class="note">Desk phone hardware quoted separately. Add VoIP to a managed IT estimate on our <a href="/pricing">pricing page</a>.</p>
   </div>
 </Service>
