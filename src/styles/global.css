@@ -187,7 +187,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
 .feature-list h3 { font-size: 1.05rem; margin-bottom: .3rem; }
 .feature-list p { color: var(--muted); margin: 0; font-size: .97rem; }
 
-.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 2.5rem; }
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 2.5rem; }
 .stats div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 1.3rem; }
 .stats strong { display: block; color: #fff; font-size: 1.5rem; }
 .stats span { color: #b7c4dc; font-size: .95rem; }
@@ -284,3 +284,4 @@ ul.ticks.small li { font-size: .93rem; color: var(--muted); }
 .happy-features > div:nth-child(4n+4) { border-left-color: var(--sun); }
 .happy-features > div { background: #fbfcff; border-radius: 0 10px 10px 0; padding: .9rem 1rem; }
 @media (max-width: 520px) { .happy-videos { padding: 1.2rem; } }
+.headline-benefit { background: linear-gradient(90deg, #fff1e8, #fff8e1); border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; padding: .7rem 1rem; font-weight: 700; color: var(--navy-900); margin: .4rem 0 1rem; }

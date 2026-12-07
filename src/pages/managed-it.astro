@@ -1,6 +1,6 @@
 ---
 import Service from '../layouts/Service.astro';
-import { pricing, included } from '../data/pricing.js';
+import { pricing, included, headline } from '../data/pricing.js';
 const m = (n) => `$${n.toFixed(2)}`;
 ---
 <Service
@@ -35,9 +35,10 @@ const m = (n) => `$${n.toFixed(2)}`;
     <li>Onboarding currently waived</li>
   </ul>
   <p><a class="btn" href="/pricing">Get your exact estimate</a></p>
-  <p>Contracted clients get 24/7/365 support for urgent issues; standard support hours are Monday to Friday, 9:00 AM to 5:00 PM.</p>
+  <p>Support during business hours, Monday to Friday, 9:00 AM to 5:00 PM, is unlimited. Contracted clients can also reach us 24/7/365 for urgent issues, with after-hours and weekend support at a discounted rate.</p>
 
   <h2>What's included</h2>
+  <p class="headline-benefit">{headline}</p>
   <ul class="ticks">
     {included.map((i) => <li>{i}</li>)}
   </ul>

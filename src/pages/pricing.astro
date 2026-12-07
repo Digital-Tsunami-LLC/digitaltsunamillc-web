@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { pricing, included, onsiteCounties } from '../data/pricing.js';
+import { pricing, included, headline, onsiteCounties } from '../data/pricing.js';
 const p = pricing;
 const money = (n) => `$${n.toFixed(2)}`;
 ---
@@ -87,6 +87,7 @@ const money = (n) => `$${n.toFixed(2)}`;
           <p class="result-total"><span id="r-monthly"></span><small>/month</small></p>
           <p class="result-sub"><span id="r-annual"></span> per year on an annual agreement · {p.setupFeeNote}</p>
           <table class="breakdown"><tbody id="r-lines"></tbody></table>
+          <p class="headline-benefit">Includes {headline.charAt(0).toLowerCase() + headline.slice(1)}</p>
           <p class="note">This is an estimate based on your answers. We confirm your final price after a free network evaluation.</p>
           <div class="hero-actions">
             <a class="btn" href="/contact?service=managed-it">Book my free evaluation</a>
@@ -110,6 +111,7 @@ const money = (n) => `$${n.toFixed(2)}`;
           <li><strong>Onboarding</strong>{p.setupFee === 0 ? 'Currently waived' : money(p.setupFee)}</li>
         </ul>
         <h3>What's included</h3>
+        <p class="headline-benefit">{headline}</p>
         <ul class="ticks small">
           {included.map((i) => <li>{i}</li>)}
         </ul>

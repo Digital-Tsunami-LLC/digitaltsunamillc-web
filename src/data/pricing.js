@@ -21,15 +21,24 @@ export const pricing = {
   setupFeeNote: 'Onboarding fee currently waived',
 };
 
+// Headline benefit, shown highlighted above the included list.
+export const headline = 'Unlimited support time, Monday to Friday, 9:00 AM to 5:00 PM';
+
 export const included = [
   'Microsoft 365 managed to Microsoft best practices for accounts and access',
   'User account setup and disabling',
   'SharePoint setup and management',
   'Active Directory management, including user accounts',
+  'PC management, with discounted hardware orders',
+  'Software ordering and installation',
+  'Router and firewall management',
+  'Network switch management',
   'Wi-Fi configuration and management',
+  'DNS management for Microsoft 365',
   'Scan to email, and scan to folder (with a server)',
   'Microsoft 365 add-ons as needed',
   'AI integration for Microsoft 365 (limited)',
+  'After-hours and weekend support at a discounted rate',
 ];
 
 export const onsiteCounties = ['Indian River', 'St. Lucie', 'Martin', 'Palm Beach', 'Broward'];
