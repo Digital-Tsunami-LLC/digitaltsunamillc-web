@@ -47,7 +47,7 @@ const list = (arr) => arr.map((p) => `- [${p.title}](${SITE}${p.mdPath}): ${p.de
 writeFileSync(join(DIST, 'sitemap.md'), `# Digital Tsunami LLC: site map (Markdown)\n\nEvery public page on ${SITE} is available as Markdown. Each entry links the Markdown copy and the canonical web page.\n\n${list(pages)}\n`);
 writeFileSync(join(DIST, 'llms.txt'), `# Digital Tsunami LLC
 
-> Managed IT services (MSP), IT consulting, cybersecurity, network and wireless, Microsoft 365 and cloud, backup and recovery, and business VoIP for small businesses and nonprofits. Based in Port St. Lucie, Florida, with onsite support in Palm Beach, Martin, St. Lucie and Broward Counties and remote support across North America.
+> Managed IT services (MSP), IT consulting, cybersecurity, network and wireless, Microsoft 365 and cloud, backup and recovery, and business VoIP for small businesses and nonprofits. Remote support anywhere in North America; onsite support limited to Palm Beach, Martin, St. Lucie and Broward Counties, Florida. Based in Port St. Lucie.
 
 The full Markdown site map is at ${SITE}/sitemap.md.
 

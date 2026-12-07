@@ -16,7 +16,7 @@ const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
 
 const fullTitle = title
   ? (title.length + site.name.length + 3 <= 62 ? `${title} | ${site.name}` : title)
-  : 'Managed IT & Cybersecurity for South Florida Businesses | Digital Tsunami LLC';
+  : 'Managed IT & Cybersecurity for Small Businesses | Digital Tsunami LLC';
 const path = cleanPath(Astro.url.pathname);
 const canonical = new URL(path, site.url).href;
 const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
@@ -129,7 +129,7 @@ const jsonLd = {
         <div>
           <p class="brand-foot">{site.name}</p>
           <p class="foot-tag">Riding the wave of technology…</p>
-          <p>Managed IT, cybersecurity and business technology for small businesses and nonprofits.</p>
+          <p>Managed IT, cybersecurity and business technology for small businesses and nonprofits. Remote support anywhere; onsite in South Florida.</p>
           <address>
             {site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}<br />
             <a href={site.phoneHref}>{site.phone}</a><br />
