@@ -14,10 +14,19 @@ const money = (n) => `$${n.toFixed(2)}`;
     </div>
   </section>
 
-  <section>
+  <div class="perk-strip">
+    <div class="wrap perks">
+      <span class="perk p1">Unlimited support, Mon–Fri 9–5</span>
+      <span class="perk p2">No onboarding fee right now</span>
+      <span class="perk p3">Price in 2 minutes</span>
+      <span class="perk p4">Se habla español</span>
+    </div>
+  </div>
+
+  <section class="happy-bg">
     <div class="wrap split">
       <div>
-        <form id="quote" class="lead-form calc" name="pricing-quote" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <form id="quote" class="lead-form calc happy-form" name="pricing-quote" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
           <input type="hidden" name="form-name" value="pricing-quote" />
           <input type="hidden" name="subject" value="Pricing estimate from digitaltsunamillc.com (%{submissionId})" />
           <input type="hidden" name="estimate_monthly" value="" />
@@ -82,7 +91,7 @@ const money = (n) => `$${n.toFixed(2)}`;
           </div>
         </form>
 
-        <div id="result" class="result" hidden tabindex="-1" aria-live="polite">
+        <div id="result" class="result happy-result" hidden tabindex="-1" aria-live="polite">
           <p class="eyebrow">Your estimate</p>
           <p class="result-total"><span id="r-monthly"></span><small>/month</small></p>
           <p class="result-sub"><span id="r-annual"></span> per year on an annual agreement · {p.setupFeeNote}</p>
@@ -97,7 +106,7 @@ const money = (n) => `$${n.toFixed(2)}`;
         </div>
       </div>
 
-      <aside class="aside-card">
+      <aside class="aside-card happy-aside">
         <h3>How pricing works</h3>
         <ul class="contact-list">
           <li><strong>Remote support</strong>{money(p.remoteRate)} per device per month</li>

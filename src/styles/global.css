@@ -285,3 +285,32 @@ ul.ticks.small li { font-size: .93rem; color: var(--muted); }
 .happy-features > div { background: #fbfcff; border-radius: 0 10px 10px 0; padding: .9rem 1rem; }
 @media (max-width: 520px) { .happy-videos { padding: 1.2rem; } }
 .headline-benefit { background: linear-gradient(90deg, #fff1e8, #fff8e1); border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; padding: .7rem 1rem; font-weight: 700; color: var(--navy-900); margin: .4rem 0 1rem; }
+
+/* Happy accents (Pricing page) */
+.perk-strip { background: linear-gradient(90deg, var(--orange), #ff8f3d 30%, var(--sun) 50%, var(--mint) 75%, var(--teal)); padding: .9rem 0; }
+.perks { display: flex; flex-wrap: wrap; gap: .6rem 1rem; justify-content: center; }
+.perk { background: rgba(255,255,255,.92); color: var(--navy-900); font-weight: 700; font-size: .92rem; padding: .45rem 1rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.perk::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .5rem; vertical-align: .05em; }
+.perk.p1::before { background: var(--orange); } .perk.p2::before { background: var(--mint); } .perk.p3::before { background: var(--violet); } .perk.p4::before { background: var(--sun); }
+.happy-bg { background:
+  radial-gradient(600px 300px at 0% 0%, rgba(255,183,3,.14), transparent 70%),
+  radial-gradient(700px 360px at 100% 10%, rgba(34,195,166,.14), transparent 70%),
+  radial-gradient(700px 400px at 50% 100%, rgba(124,108,255,.10), transparent 70%),
+  #fbfcff; }
+form.lead-form.happy-form { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--orange), var(--sun), var(--mint), var(--teal), var(--violet)) border-box; }
+.happy-form .step { background: var(--orange); }
+#biz fieldset:nth-of-type(1) .step { background: var(--mint); }
+#biz fieldset:nth-of-type(2) .step { background: var(--violet); }
+#biz fieldset:nth-of-type(3) .step { background: var(--teal); }
+.happy-form .addon { background: #f7f9ff; border-radius: 10px; padding: .7rem .8rem; }
+.happy-form .addon:nth-of-type(1) { border-left: 4px solid var(--mint); }
+.happy-form .addon:nth-of-type(2) { border-left: 4px solid var(--violet); }
+.happy-form .addon:nth-of-type(3) { border-left: 4px solid var(--sun); }
+.happy-aside { background: #fff; border: 0; box-shadow: var(--shadow); overflow: hidden; padding-top: 0; }
+.happy-aside::before { content: ""; display: block; height: 6px; margin: 0 -1.6rem 1.4rem; background: linear-gradient(90deg, var(--orange), var(--sun), var(--mint), var(--teal), var(--violet)); }
+.happy-aside .contact-list strong { color: var(--teal-dark); }
+.happy-aside ul.ticks li::before { border-color: var(--mint); }
+.happy-result { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--orange), var(--sun), var(--mint), var(--teal), var(--violet)) border-box; }
+.happy-result .result-total { background: linear-gradient(90deg, var(--orange), #ff8f3d 40%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.happy-result .result-total small { -webkit-text-fill-color: var(--muted); }
+@media (max-width: 520px) { .perk { font-size: .82rem; padding: .35rem .8rem; } .perks { gap: .45rem .5rem; } }
