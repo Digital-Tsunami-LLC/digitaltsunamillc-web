@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
+import NistCta from '../components/NistCta.astro';
 ---
 <Base title="Nonprofit IT Services" description="Discounted IT support, cybersecurity and Microsoft 365 for nonprofit organizations, remotely anywhere and onsite in South Florida." breadcrumbs={[{ name: 'Nonprofits', url: '/nonprofits' }]}>
   <section class="hero page-hero">
@@ -31,13 +32,7 @@ import { site } from '../data/site.js';
 
   <section>
     <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2>Let's talk about your mission</h2>
-          <p>Start with a free evaluation of your current technology.</p>
-        </div>
-        <a class="btn" style="background:#fff;border-color:#fff" href="/contact?service=nonprofits">Get in touch</a>
-      </div>
+      <NistCta heading="Let's talk about your mission" />
     </div>
   </section>
 </Base>

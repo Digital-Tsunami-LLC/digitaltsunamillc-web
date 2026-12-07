@@ -1,0 +1,13 @@
+---
+// Call-to-action band that sends visitors to DT Cyber Security's sign-up page,
+// where they pick the option for their team size (10 or fewer / more than 10).
+const { heading = 'How secure is your organization?' } = Astro.props;
+const url = 'https://dtcybersecurity.com/get-started?utm_source=digitaltsunamillc.com&utm_medium=referral&utm_campaign=assessment-cta';
+---
+<div class="cta-band">
+  <div>
+    <h2>{heading}</h2>
+    <p>Get a free cybersecurity assessment sized to your team: a quick gap assessment for 10 staff or fewer, or a detailed NIST assessment for larger organizations. Delivered by our sister service, DT Cyber Security.</p>
+  </div>
+  <a class="btn btn-light" href={url} rel="noopener">Get my free assessment</a>
+</div>

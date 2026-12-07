@@ -2,8 +2,9 @@
 // Layout for one service page: hero, main content (slot), sticky contact card, related services, CTA band.
 import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
+import NistCta from '../components/NistCta.astro';
 import { site, services } from '../data/site.js';
-const { slug, title, seoTitle, description, eyebrow, lead } = Astro.props;
+const { slug, title, seoTitle, description, eyebrow, lead, nistCta = false } = Astro.props;
 const related = services.filter((s) => s.slug !== slug).slice(0, 3);
 ---
 <Base title={seoTitle ?? title} description={description} breadcrumbs={[{ name: 'Services', url: '/services' }, { name: title, url: `/${slug}` }]}>
@@ -55,13 +56,15 @@ const related = services.filter((s) => s.slug !== slug).slice(0, 3);
 
   <section>
     <div class="wrap">
+      {nistCta ? <NistCta /> : (
       <div class="cta-band">
         <div>
           <h2>Start with a free network evaluation</h2>
           <p>We review your setup, flag the risks and give you a plain-English plan. No obligation.</p>
         </div>
-        <a class="btn" style="background:#fff;border-color:#fff" href="/contact">Book my evaluation</a>
+        <a class="btn btn-light" href="/contact">Book my evaluation</a>
       </div>
+      )}
     </div>
   </section>
 </Base>

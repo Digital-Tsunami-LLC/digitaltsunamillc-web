@@ -214,3 +214,6 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
     url("/circuit-hero.svg") 70% center / auto 100% no-repeat,
     linear-gradient(120deg, #041029, #0a2a5c 60%, #1650a8); }
 }
+.btn-light { background: #fff; color: var(--navy-800); border-color: #fff; }
+.btn-light:hover { background: #e3f1fb; border-color: #e3f1fb; color: var(--navy-900); }
+.cta-band > div { max-width: 62ch; }

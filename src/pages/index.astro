@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import NistCta from '../components/NistCta.astro';
 import { site, services, sisterSites, vendors } from '../data/site.js';
 ---
 <Base description="Managed IT services, IT consulting, cybersecurity, Microsoft 365, backup and business VoIP for small businesses and nonprofits. Remote support anywhere, onsite in Palm Beach, Martin, St. Lucie and Broward Counties.">
@@ -74,6 +75,12 @@ import { site, services, sisterSites, vendors } from '../data/site.js';
     </div>
   </section>
 
+  <section style="padding-top:0">
+    <div class="wrap">
+      <NistCta />
+    </div>
+  </section>
+
   <section class="alt">
     <div class="wrap">
       <div class="center">
@@ -99,7 +106,7 @@ import { site, services, sisterSites, vendors } from '../data/site.js';
           <h2>Ready for IT you don't have to think about?</h2>
           <p>Start with a free, no-obligation network evaluation.</p>
         </div>
-        <a class="btn" style="background:#fff;border-color:#fff" href="/contact">Book my evaluation</a>
+        <a class="btn btn-light" href="/contact">Book my evaluation</a>
       </div>
     </div>
   </section>
