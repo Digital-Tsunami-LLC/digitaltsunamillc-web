@@ -16,8 +16,8 @@ export const site = {
   },
   hours: 'Monday to Friday, 9:00 AM to 5:00 PM',
   afterHours: '24/7/365 support for contracted clients',
-  tagline: 'Managed IT, cybersecurity and business technology for small businesses and nonprofits. Remote support anywhere, onsite in South Florida.',
-  serviceAreas: ['Palm Beach County', 'Martin County', 'St. Lucie County', 'Broward County'],
+  tagline: 'Managed IT, cybersecurity and business technology for small businesses and nonprofits. Remote support anywhere, onsite in the Treasure Coast and South Florida.',
+  serviceAreas: ['Indian River County', 'St. Lucie County', 'Martin County', 'Palm Beach County', 'Broward County'],
   remote: 'Remote support across North America',
   social: {
     facebook: 'https://www.facebook.com/DigitalTsunamiLLC/',
