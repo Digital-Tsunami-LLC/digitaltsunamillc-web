@@ -1,0 +1,73 @@
+# Old WordPress site (GoDaddy) -> new pages. 301 keeps the search ranking each old URL earned.
+# /about/, /contact/ and /thank-you/ need no rule: Netlify serves the new pages at those paths.
+
+# Main pages
+/it-services/                         /managed-it            301!
+/it-services/project-management/      /it-consulting         301!
+/computer-repair/                     /managed-it            301!
+/spyware-virus-removal/               /cybersecurity         301!
+/wireless-networking/                 /network-wireless      301!
+/network-security/                    /cybersecurity         301!
+/dt-tech-bmr-ransomware-defense/      /backup-recovery       301!
+/voip-solutions/                      /voip                  301!
+/voip-phones/                         /voip                  301!
+/security-cameras/                    /network-wireless      301!
+/testimonials/                        /about                 301!
+/privacy-policy/                      /privacy               301!
+/blog/                                /                      301!
+/test/                                /                      301!
+
+# Retired city pages: managed IT
+/custom-managed-it-aventura/  /managed-it  301!
+/custom-managed-it-greenacres/  /managed-it  301!
+/custom-managed-it-fort-lauderdale/  /managed-it  301!
+/custom-managed-it-weston/  /managed-it  301!
+/custom-managed-it-coral-gables/  /managed-it  301!
+/custom-managed-it-hialeah/  /managed-it  301!
+/custom-managed-it-plantation/  /managed-it  301!
+/custom-managed-it-parkland/  /managed-it  301!
+/custom-managed-it-sebastian/  /managed-it  301!
+/custom-managed-it-vero-beach/  /managed-it  301!
+/custom-managed-it-tamarac/  /managed-it  301!
+/custom-managed-it-margate/  /managed-it  301!
+/custom-managed-it-hollywood/  /managed-it  301!
+/custom-managed-it-sunrise/  /managed-it  301!
+/custom-managed-it-coral-springs/  /managed-it  301!
+/custom-managed-it-lake-worth/  /managed-it  301!
+/custom-managed-it-tequesta/  /managed-it  301!
+/custom-managed-it-boynton-beach/  /managed-it  301!
+/custom-managed-it-port-st-lucie/  /managed-it  301!
+/custom-managed-it-fort-pierce/  /managed-it  301!
+/custom-managed-it-palm-city/  /managed-it  301!
+/custom-managed-it-stuart/  /managed-it  301!
+/custom-managed-it-delray-beach/  /managed-it  301!
+/custom-managed-it-boca-raton/  /managed-it  301!
+/boca-raton-small-business-it-services/     /managed-it      301!
+/delray-beach-business-it-services/         /managed-it      301!
+/fort-pierce-small-business-it-services/    /managed-it      301!
+/port-st-lucie-small-business-it-services/  /managed-it      301!
+/it-support-palm-beach/               /managed-it            301!
+/it-support-in-royal-palm-beach/      /managed-it            301!
+/it-services/*                        /managed-it            301!
+
+# Retired city pages: cybersecurity and virus removal
+/cybersecurity-services-boynton-beach/  /cybersecurity  301!
+/cybersecurity-services-port-st-lucie/  /cybersecurity  301!
+/cybersecurity-services-fort-pierce/  /cybersecurity  301!
+/cybersecurity-services-delray-beach/  /cybersecurity  301!
+/cybersecurity-services-boca-raton/  /cybersecurity  301!
+/spyware-virus-removal/*              /cybersecurity         301!
+
+# Retired city pages: security cameras (service retired)
+/security-cameras/*                   /network-wireless      301!
+/palm-beach-gardens-security-cameras/ /network-wireless      301!
+/royal-palm-beach-security-cameras/   /network-wireless      301!
+/tequesta-security-cameras/           /network-wireless      301!
+/west-palm-beach-security-cameras/    /network-wireless      301!
+/port-st-lucie-security-cameras/      /network-wireless      301!
+/jupiter-security-cameras-security-cameras-in-jupiter/  /network-wireless  301!
+
+# Old WordPress system paths
+/feed/*                               /                      301!
+/wp-admin/*                           /                      301!
+/wp-login.php                         /                      301!

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/site.js';
+---
+<Base title="IT Services" description="Managed IT, IT consulting, cybersecurity, network and Wi-Fi, Microsoft 365, backup and disaster recovery, and business VoIP for small businesses and nonprofits in South Florida." breadcrumbs={[{ name: 'Services', url: '/services' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>IT services for small businesses and nonprofits</h1>
+      <p class="lead">Pick a single service or let us handle all of it. Either way, you get one accountable local team.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap grid grid-3">
+      {services.map((s) => (
+        <a class="card service-card" href={`/${s.slug}`}>
+          <div class="icon"><Icon name={s.icon} /></div>
+          <h2 style="font-size:1.2rem">{s.title}</h2>
+          <p>{s.summary}</p>
+          <span class="more">Learn more →</span>
+        </a>
+      ))}
+      <a class="card service-card" href="/nonprofits">
+        <div class="icon"><Icon name="heart" /></div>
+        <h2 style="font-size:1.2rem">Nonprofit IT</h2>
+        <p>Discounted IT support for nonprofit organizations, plus help with donated and discounted software.</p>
+        <span class="more">Learn more →</span>
+      </a>
+    </div>
+  </section>
+</Base>

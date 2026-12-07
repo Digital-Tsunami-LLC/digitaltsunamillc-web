@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Privacy Notice" description="How Digital Tsunami LLC collects and uses information submitted through this website." breadcrumbs={[{ name: 'Privacy', url: '/privacy' }]}>
+  <section class="page-hero"><div class="wrap prose">
+    <h1>Privacy notice</h1>
+    <p class="note">Last updated: December 2026</p>
+    <h2>What we collect</h2>
+    <p>When you use our contact form we collect the details you enter: your name, organization, email, phone number, staff count and message. We use them only to respond to your inquiry and, if you become a client, to provide our services.</p>
+    <h2>How it's handled</h2>
+    <p>Form submissions are processed by our website host, Netlify, and delivered to our team by email. We do not sell, rent or share your information with third parties for marketing.</p>
+    <h2>Cookies and tracking</h2>
+    <p>This website does not use advertising cookies or third-party tracking pixels.</p>
+    <h2>Your choices</h2>
+    <p>To ask what information we hold about you, or to have it deleted, email <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone}.</p>
+    <h2>Contact</h2>
+    <p>{site.name}, {site.address.street}, {site.address.city}, {site.address.region} {site.address.zip}.</p>
+  </div></section>
+</Base>

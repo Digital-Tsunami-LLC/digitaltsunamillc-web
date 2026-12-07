@@ -1,0 +1,151 @@
+---
+import { site, services, sisterSites } from '../data/site.js';
+import { cleanPath } from '../data/url.js';
+import '../styles/global.css';
+
+const {
+  title,
+  description = site.tagline,
+  noindex = false,
+  breadcrumbs = null,
+} = Astro.props;
+
+// Pre-launch: every page is noindex until PUBLIC_SITE_LIVE=true is set in Netlify.
+const live = import.meta.env.PUBLIC_SITE_LIVE === 'true';
+const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
+
+const fullTitle = title
+  ? (title.length + site.name.length + 3 <= 62 ? `${title} | ${site.name}` : title)
+  : 'Managed IT & Cybersecurity for South Florida Businesses | Digital Tsunami LLC';
+const path = cleanPath(Astro.url.pathname);
+const canonical = new URL(path, site.url).href;
+const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const inServices = path === '/services' || services.some((s) => path === `/${s.slug}`);
+
+const crumbLd = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', url: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.url, site.url).href })),
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/favicon.svg`,
+  email: site.email,
+  telephone: '+1-561-570-5414',
+  description: 'Managed IT services, IT consulting, cybersecurity, networking, Microsoft 365, backup and business VoIP for small businesses and nonprofits.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.zip,
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '17:00',
+  }],
+  areaServed: [
+    ...site.serviceAreas.map((a) => ({ '@type': 'AdministrativeArea', name: `${a}, Florida` })),
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'Canada' },
+  ],
+  sameAs: [site.social.facebook],
+  subOrganization: { '@type': 'Organization', name: 'DT Cyber Security', url: 'https://dtcybersecurity.com' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'IT services',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', url: `${site.url}/${s.slug}`, itemOffered: { '@type': 'Service', name: s.title } })),
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#071a33" />
+    {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand" aria-label={`${site.name} home`}>
+          <img class="brand-mark" src="/favicon.svg" width="40" height="40" alt="" />
+          <span class="brand-text">Digital <strong>Tsunami</strong></span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li class="dropdown">
+              <a href="/services" aria-current={inServices ? 'page' : undefined}>Services</a>
+              <ul>
+                {services.map((s) => <li><a href={`/${s.slug}`}>{s.nav}</a></li>)}
+              </ul>
+            </li>
+            <li><a href="/nonprofits" aria-current={isCurrent('/nonprofits') ? 'page' : undefined}>Nonprofits</a></li>
+            <li><a href="/about" aria-current={isCurrent('/about') ? 'page' : undefined}>About</a></li>
+            <li><a href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a></li>
+          </ul>
+        </nav>
+        <a class="header-phone" href={site.phoneHref}>{site.phone}</a>
+        <a class="btn btn-sm" href="/contact">Free consultation</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="brand-foot">{site.name}</p>
+          <p>Managed IT, cybersecurity and business technology for small businesses and nonprofits.</p>
+          <address>
+            {site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}<br />
+            <a href={site.phoneHref}>{site.phone}</a><br />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </address>
+        </div>
+        <div>
+          <p class="foot-h">Services</p>
+          <p>{services.map((s) => <><a href={`/${s.slug}`}>{s.nav}</a><br /></>)}<a href="/nonprofits">Nonprofit IT</a></p>
+        </div>
+        <div>
+          <p class="foot-h">Hours</p>
+          <p>{site.hours}<br />{site.afterHours}</p>
+          <p class="foot-h">Service area</p>
+          <p>{site.serviceAreas.join(', ')}, Florida<br />{site.remote}</p>
+        </div>
+        <div>
+          <p class="foot-h">Our other sites</p>
+          <p>{sisterSites.map((s) => <><a href={s.url} rel="noopener">{s.name}</a><br /></>)}</p>
+          <p class="foot-h">Company</p>
+          <p><a href="/about">About</a><br /><a href="/contact">Contact</a><br /><a href="/privacy">Privacy</a><br /><a href={site.social.facebook} rel="noopener">Facebook</a></p>
+        </div>
+      </div>
+      <div class="wrap copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

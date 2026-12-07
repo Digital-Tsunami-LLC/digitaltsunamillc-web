@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site.js';
+const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.zip}`);
+---
+<Base title="Contact Us" description={`Contact Digital Tsunami LLC for managed IT, cybersecurity and business technology support. Call ${site.phone} or send us a message.`} breadcrumbs={[{ name: 'Contact', url: '/contact' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk about your IT</h1>
+      <p class="lead">Tell us a little about your business and what you need. We'll get back to you within one business day, and the first network evaluation is free.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <ContactForm />
+      <aside class="aside-card">
+        <h3>Reach us directly</h3>
+        <ul class="contact-list">
+          <li><strong>Phone</strong><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><strong>Office</strong><a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</a></li>
+          <li><strong>Hours</strong>{site.hours}<br /><span class="note">{site.afterHours}</span></li>
+          <li><strong>Service area</strong>Onsite in {site.serviceAreas.join(', ')}. {site.remote}.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Pre-select the service when arriving from a service page (?service=slug).
+    (function () {
+      var s = new URLSearchParams(location.search).get('service');
+      var sel = document.getElementById('c-interest');
+      if (!s || !sel) return;
+      var map = { 'managed-it': 'Managed IT Services', 'it-consulting': 'IT Consulting', 'cybersecurity': 'Cybersecurity', 'network-wireless': 'Network & Wireless', 'cloud-microsoft-365': 'Cloud & Microsoft 365', 'backup-recovery': 'Backup & Disaster Recovery', 'voip': 'Business VoIP Phone Systems', 'nonprofits': 'Nonprofit IT' };
+      if (map[s]) sel.value = map[s];
+    })();
+  </script>
+</Base>

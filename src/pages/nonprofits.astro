@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Nonprofit IT Services" description="Discounted IT support, cybersecurity and Microsoft 365 for nonprofit organizations in Palm Beach, Martin, St. Lucie and Broward Counties, Florida." breadcrumbs={[{ name: 'Nonprofits', url: '/nonprofits' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Nonprofit IT</p>
+      <h1>IT support that stretches your mission budget further</h1>
+      <p class="lead">Nonprofits handle donor, client and payment information that attackers target just like any business, usually with a fraction of the budget. We offer discounted IT support for nonprofit organizations.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact?service=nonprofits">Talk to us about your organization</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How we help nonprofits</h2>
+      <div class="feature-list">
+        <div><h3>Discounted rates</h3><p>Reduced pricing on managed IT and project work for registered nonprofits.</p></div>
+        <div><h3>Donated & discounted software</h3><p>Help applying for Microsoft 365 nonprofit grants and other technology donation programs, then setting it all up.</p></div>
+        <div><h3>Volunteer-friendly systems</h3><p>Accounts, shared devices and access that are easy to hand out and easy to take back.</p></div>
+        <div><h3>Donor data protection</h3><p>Security for donor databases, payment systems and email, the information that matters most to your supporters.</p></div>
+        <div><h3>Staff security training</h3><p>Security awareness training and phishing tests through our sister service, <a href="https://dtcybersecurity.com" rel="noopener">DT Cyber Security</a>.</p></div>
+        <div><h3>Board-ready reporting</h3><p>Plain-English summaries of your IT and security posture for your board and funders.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Let's talk about your mission</h2>
+          <p>Start with a free evaluation of your current technology.</p>
+        </div>
+        <a class="btn" style="background:#fff;border-color:#fff" href="/contact?service=nonprofits">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Base>

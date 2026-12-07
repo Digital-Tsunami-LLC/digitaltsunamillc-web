@@ -1,0 +1,67 @@
+---
+// Layout for one service page: hero, main content (slot), sticky contact card, related services, CTA band.
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, services } from '../data/site.js';
+const { slug, title, seoTitle, description, eyebrow, lead } = Astro.props;
+const related = services.filter((s) => s.slug !== slug).slice(0, 3);
+---
+<Base title={seoTitle ?? title} description={description} breadcrumbs={[{ name: 'Services', url: '/services' }, { name: title, url: `/${slug}` }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="hero-actions">
+        <a class="btn" href={`/contact?service=${slug}`}>Request a free consultation</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="prose-wide">
+        <slot />
+      </div>
+      <aside class="aside-card">
+        <h3>Talk to a real technician</h3>
+        <p class="note">No call centers. You speak with the people who will do the work.</p>
+        <ul class="contact-list">
+          <li><strong>Phone</strong><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><strong>Hours</strong>{site.hours}<br /><span class="note">{site.afterHours}</span></li>
+        </ul>
+        <a class="btn" href={`/contact?service=${slug}`}>Get started</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Related services</h2>
+      <div class="grid grid-3" style="margin-top:1.5rem">
+        {related.map((s) => (
+          <a class="card service-card" href={`/${s.slug}`}>
+            <div class="icon"><Icon name={s.icon} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Start with a free network evaluation</h2>
+          <p>We review your setup, flag the risks and give you a plain-English plan. No obligation.</p>
+        </div>
+        <a class="btn" style="background:#fff;border-color:#fff" href="/contact">Book my evaluation</a>
+      </div>
+    </div>
+  </section>
+</Base>

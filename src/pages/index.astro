@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, services, sisterSites, vendors } from '../data/site.js';
+---
+<Base description="Managed IT services, IT consulting, cybersecurity, Microsoft 365, backup and business VoIP for small businesses and nonprofits in Palm Beach, Martin, St. Lucie and Broward Counties.">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Managed IT · Cybersecurity · South Florida</p>
+      <h1>Business IT that works as hard as you do.</h1>
+      <p class="lead">Digital Tsunami is the IT department for small businesses and nonprofits across Palm Beach, Martin, St. Lucie and Broward Counties. We keep your network secure, your team productive and your data safe, with real people who answer the phone.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact">Get a free network evaluation</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">What we do</p>
+        <h2>Everything your business technology needs, from one local team</h2>
+        <p class="section-intro">One partner for your computers, network, security, cloud and phones, so nothing falls between the cracks.</p>
+      </div>
+      <div class="grid grid-3" style="margin-top:2.5rem">
+        {services.map((s) => (
+          <a class="card service-card" href={`/${s.slug}`}>
+            <div class="icon"><Icon name={s.icon} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+        <a class="card service-card" href="/nonprofits">
+          <div class="icon"><Icon name="heart" /></div>
+          <h3>Nonprofit IT</h3>
+          <p>Discounted IT support for nonprofit organizations, plus help with donated and discounted software.</p>
+          <span class="more">Learn more →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Why Digital Tsunami</p>
+        <h2>Big-company IT, small-business attention</h2>
+        <p class="section-intro">More than 25 years of hands-on network administration, applied to businesses that need it done right without enterprise prices.</p>
+      </div>
+      <div class="stats">
+        <div><strong>25+ years</strong><span>of network administration experience</span></div>
+        <div><strong>24/7/365</strong><span>support for contracted clients</span></div>
+        <div><strong>4 counties</strong><span>of onsite support in South Florida</span></div>
+        <div><strong>North America</strong><span>remote support coverage</span></div>
+      </div>
+      <ol class="steps" style="margin-top:3rem">
+        <li><h3>Free evaluation</h3><p>We review your network, security and backups and show you where the risks are.</p></li>
+        <li><h3>A clear plan</h3><p>Plain-English recommendations with costs, prioritized by risk and budget.</p></li>
+        <li><h3>We take it on</h3><p>Hourly or flat-fee support, tailored to your size and needs.</p></li>
+        <li><h3>Ongoing care</h3><p>Monitoring, updates and help when you need it, from people who know your setup.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Technology we work with</p>
+        <h2>Experienced across the platforms you rely on</h2>
+      </div>
+      <p class="vendors">{vendors.map((v) => <span>{v}</span>)}</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Also from Digital Tsunami</p>
+        <h2>Our other projects</h2>
+      </div>
+      <div class="grid grid-2" style="margin-top:2rem">
+        {sisterSites.map((s) => (
+          <a class="card service-card" href={s.url} rel="noopener">
+            <h3>{s.name}</h3>
+            <p>{s.blurb}</p>
+            <span class="more">Visit {new URL(s.url).hostname.replace(/^www\./, '')} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Ready for IT you don't have to think about?</h2>
+          <p>Start with a free, no-obligation network evaluation.</p>
+        </div>
+        <a class="btn" style="background:#fff;border-color:#fff" href="/contact">Book my evaluation</a>
+      </div>
+    </div>
+  </section>
+</Base>

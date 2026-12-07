@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, sisterSites, vendors } from '../data/site.js';
+---
+<Base title="About Digital Tsunami" description="Digital Tsunami LLC is a managed IT and cybersecurity company in Port St. Lucie, Florida, serving small businesses and nonprofits across South Florida." breadcrumbs={[{ name: 'About', url: '/about' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About us</p>
+      <h1>A local IT partner built on decades of hands-on experience</h1>
+      <p class="lead">Digital Tsunami LLC provides managed IT, IT consulting, cybersecurity, networking, cloud and VoIP services to small businesses and nonprofits across South Florida, and remote support across North America.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Our story</h2>
+        <!-- DRAFT BIO: waiting on Will's answers (last name, founding year, background). -->
+        <p>Digital Tsunami was founded by Will, a network administrator with more than 25 years of experience designing, building and supporting business networks. Over that time he has worked hands-on with the systems small businesses rely on every day: Dell servers and workstations, Cisco and SonicWall networks and firewalls, and Microsoft 365 and Entra ID.</p>
+        <p>He started Digital Tsunami to give small businesses and nonprofits the same calibre of IT that large companies take for granted, without the large-company price tag or the call-center runaround. Today the company looks after offices across Palm Beach, Martin, St. Lucie and Broward Counties from its base in Port St. Lucie.</p>
+
+        <h2>What we believe</h2>
+        <ul class="ticks">
+          <li><strong>Prevention beats repair.</strong> Monitoring, updates and backups cost less than downtime.</li>
+          <li><strong>Plain English.</strong> You should understand what you're paying for and why.</li>
+          <li><strong>Security is part of everything.</strong> Every network, laptop and account we touch is set up securely.</li>
+          <li><strong>Nonprofits deserve good IT too.</strong> That's why we offer them discounted support.</li>
+        </ul>
+
+        <h2>Experience with the platforms you use</h2>
+        <p>{vendors.join(', ')}.</p>
+
+        <h2>Our other projects</h2>
+        {sisterSites.map((s) => <p><a href={s.url} rel="noopener"><strong>{s.name}</strong></a>: {s.blurb}</p>)}
+      </div>
+      <aside class="aside-card">
+        <h3>At a glance</h3>
+        <ul class="contact-list">
+          <li><strong>Based in</strong>{site.address.city}, Florida</li>
+          <li><strong>Onsite service area</strong>{site.serviceAreas.join(', ')}</li>
+          <li><strong>Remote support</strong>Across North America</li>
+          <li><strong>Office hours</strong>{site.hours}</li>
+          <li><strong>After hours</strong>{site.afterHours}</li>
+        </ul>
+        <a class="btn" href="/contact">Contact us</a>
+      </aside>
+    </div>
+  </section>
+</Base>

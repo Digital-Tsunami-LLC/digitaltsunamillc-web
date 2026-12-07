@@ -1,0 +1,42 @@
+---
+// Netlify Form "contact". Notifications go to info@digitaltsunamillc.com
+// (set in Netlify: Project configuration > Notifications > Form submission notifications).
+// The visitor's "email" field becomes Reply-To on the notification.
+import { services } from '../data/site.js';
+const { preset = '' } = Astro.props;
+---
+<form class="lead-form" name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="subject" value="Website inquiry from digitaltsunamillc.com (%{submissionId})" />
+  <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
+
+  <div class="row-2">
+    <div class="field"><label for="c-name">Your name <span class="req">*</span></label><input id="c-name" name="name" type="text" autocomplete="name" required /></div>
+    <div class="field"><label for="c-org">Business / organization</label><input id="c-org" name="organization" type="text" autocomplete="organization" /></div>
+  </div>
+  <div class="row-2">
+    <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+    <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" /></div>
+  </div>
+  <div class="row-2">
+    <div class="field">
+      <label for="c-interest">I'm interested in</label>
+      <select id="c-interest" name="interest">
+        <option value="">Select…</option>
+        {services.map((s) => <option selected={preset === s.slug}>{s.title}</option>)}
+        <option selected={preset === 'nonprofits'}>Nonprofit IT</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="c-size">Number of staff</label>
+      <select id="c-size" name="staff">
+        <option value="">Select…</option>
+        <option>1–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>100+</option>
+      </select>
+    </div>
+  </div>
+  <div class="field"><label for="c-msg">How can we help? <span class="req">*</span></label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+  <button class="btn" type="submit">Send message</button>
+  <p class="note" style="margin-top:1rem">We reply within one business day. Need help now? Call <a href="tel:+15615705414">561-570-5414</a>. See our <a href="/privacy">privacy notice</a>.</p>
+</form>
