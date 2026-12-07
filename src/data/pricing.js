@@ -13,7 +13,7 @@ export const pricing = {
 
   addOns: {
     antivirus: { label: 'Live anti-virus', price: 3.85, per: 'Windows device' },        // Windows PCs + servers; not available for Mac/Chromebook
-    training: { label: 'Security awareness training & monthly phishing tests', price: 4.5, per: 'user' },
+    training: { label: 'Security awareness training: monthly staff training videos and phishing email testing', price: 4.5, per: 'user' },
     voip: { label: 'Cloud VoIP phone system', price: 19.99, per: 'seat' },
   },
 

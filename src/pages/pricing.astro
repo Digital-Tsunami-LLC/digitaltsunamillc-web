@@ -59,7 +59,7 @@ const money = (n) => `$${n.toFixed(2)}`;
             <fieldset>
               <legend><span class="step">3</span> Add-ons <span class="hint">(optional)</span></legend>
               <label class="choice addon"><input id="q-av" type="checkbox" name="antivirus" value="Yes" /> <span><strong>Live anti-virus</strong>, {money(p.addOns.antivirus.price)} per Windows device. Not available for Macs or Chromebooks.</span></label>
-              <label class="choice addon"><input id="q-train" type="checkbox" name="security_training" value="Yes" /> <span><strong>Security awareness training</strong> with monthly phishing tests, {money(p.addOns.training.price)} per user.</span></label>
+              <label class="choice addon"><input id="q-train" type="checkbox" name="security_training" value="Yes" /> <span><strong>Security awareness training</strong>: monthly staff training videos and phishing email testing, {money(p.addOns.training.price)} per user.</span></label>
               <div class="field indent" id="users-wrap" hidden><label for="q-users">Number of users to train</label><input id="q-users" name="users" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
               <label class="choice addon"><input id="q-voip" type="checkbox" name="voip" value="Yes" /> <span><strong>Cloud VoIP phone system</strong>, {money(p.addOns.voip.price)} per seat. <a href="/voip">Learn more</a></span></label>
               <div class="field indent" id="seats-wrap" hidden><label for="q-seats">Phone seats</label><input id="q-seats" name="voip_seats" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
@@ -153,7 +153,7 @@ const money = (n) => `$${n.toFixed(2)}`;
         if (units < p.minimumUnits) add(`Minimum of ${p.minimumUnits} managed units`, p.minimumUnits - units, rate);
       }
       if ($('q-av').checked && win + srv) add('Live anti-virus (Windows computers + servers)', win + srv, p.addOns.antivirus.price);
-      if ($('q-train').checked && num('q-users')) add('Security training & phishing tests (users)', num('q-users'), p.addOns.training.price);
+      if ($('q-train').checked && num('q-users')) add('Security awareness training: monthly videos + phishing tests (users)', num('q-users'), p.addOns.training.price);
       if ($('q-voip').checked && num('q-seats')) add('Cloud VoIP phone seats', num('q-seats'), p.addOns.voip.price);
       if (p.setupFee) add('Onboarding (one-time, shown monthly)', 1, p.setupFee / 12);
       total = Math.round(total * 100) / 100;
