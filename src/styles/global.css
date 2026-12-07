@@ -217,3 +217,5 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
 .btn-light { background: #fff; color: var(--navy-800); border-color: #fff; }
 .btn-light:hover { background: #e3f1fb; border-color: #e3f1fb; color: var(--navy-900); }
 .cta-band > div { max-width: 62ch; }
+.lang-note { margin-top: 1.4rem; font-size: .95rem; color: #b9d8f2; }
+.lang-note span { color: #fff; font-weight: 700; }

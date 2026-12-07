@@ -23,6 +23,7 @@ const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.city
           <li><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><strong>Office</strong><a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.zip}</a></li>
           <li><strong>Hours</strong>{site.hours}<br /><span class="note">{site.afterHours}</span></li>
+          <li><strong>Languages</strong>English and Spanish. <span lang="es">Se habla español.</span></li>
           <li><strong>Service area</strong>Onsite in {site.serviceAreas.join(', ')}. {site.remote}.</li>
         </ul>
       </aside>

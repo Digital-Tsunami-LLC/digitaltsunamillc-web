@@ -54,6 +54,7 @@ The full Markdown site map is at ${SITE}/sitemap.md.
 ## Key facts
 - Phone: 561-570-5414. Email: info@digitaltsunamillc.com
 - Address: 488 SW Copperfield Ave, Port St. Lucie, FL 34953
+- Languages: English and Spanish (Spanish-speaking staff available).
 - Office hours: Monday to Friday, 9:00 AM to 5:00 PM Eastern. 24/7/365 support for contracted clients.
 - Related: DT Cyber Security (https://dtcybersecurity.com), security awareness training and phishing testing; the Guided Faith Browser project (https://www.guidedfaithbrowser.org).
 

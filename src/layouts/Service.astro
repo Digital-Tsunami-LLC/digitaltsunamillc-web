@@ -32,6 +32,7 @@ const related = services.filter((s) => s.slug !== slug).slice(0, 3);
           <li><strong>Phone</strong><a href={site.phoneHref}>{site.phone}</a></li>
           <li><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><strong>Hours</strong>{site.hours}<br /><span class="note">{site.afterHours}</span></li>
+          <li><strong>Languages</strong>English and Spanish</li>
         </ul>
         <a class="btn" href={`/contact?service=${slug}`}>Get started</a>
       </aside>

@@ -60,6 +60,8 @@ const jsonLd = {
     { '@type': 'Country', name: 'Canada' },
   ],
   sameAs: [site.social.facebook],
+  knowsLanguage: ['en', 'es'],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: '+1-561-570-5414', email: site.email, contactType: 'customer support', availableLanguage: ['English', 'Spanish'] }],
   subOrganization: { '@type': 'Organization', name: 'DT Cyber Security', url: 'https://dtcybersecurity.com' },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -145,6 +147,8 @@ const jsonLd = {
           <p>{site.hours}<br />{site.afterHours}</p>
           <p class="foot-h">Service area</p>
           <p>{site.serviceAreas.join(', ')}, Florida<br />{site.remote}</p>
+          <p class="foot-h">Languages</p>
+          <p>English · Español<br />{site.spanish}</p>
         </div>
         <div>
           <p class="foot-h">Our other sites</p>

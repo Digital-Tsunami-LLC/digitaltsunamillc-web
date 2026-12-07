@@ -19,6 +19,7 @@ export const site = {
   tagline: 'Managed IT, cybersecurity and business technology for small businesses and nonprofits. Remote support anywhere, onsite in the Treasure Coast and South Florida.',
   serviceAreas: ['Indian River County', 'St. Lucie County', 'Martin County', 'Palm Beach County', 'Broward County'],
   remote: 'Remote support across North America',
+  spanish: 'Spanish-speaking staff available',
   social: {
     facebook: 'https://www.facebook.com/DigitalTsunamiLLC/',
   },
