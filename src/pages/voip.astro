@@ -3,11 +3,17 @@ import Service from '../layouts/Service.astro';
 import { pricing } from '../data/pricing.js';
 const seat = pricing.addOns.voip.price.toFixed(2);
 const faqs = [
-  { q: 'Can we keep our current phone numbers?', a: 'Yes. We port your existing numbers from your current carrier and schedule the cutover so calls keep ringing through the switch.' },
+  { q: 'Can we keep our current phone numbers?', a: 'Yes. We port your existing numbers from your current carrier and schedule the cutover so calls keep ringing through the switch. An additional fee may apply for number porting.' },
   { q: 'Do we have to buy new desk phones?', a: 'No. Your team can use the softphone app on a computer, tablet or mobile phone. If you want desk phones, we quote the hardware separately and set it up for you.' },
   { q: 'What internet connection do we need?', a: 'Most business internet connections are fine. During setup we check your connection and configure your network so voice traffic always gets priority.' },
   { q: 'Is there anything to maintain in the office?', a: 'No. The phone system runs in the cloud, so there is no phone server or on-site equipment to maintain beyond the phones themselves.' },
   { q: 'Is VoIP available outside Florida?', a: 'Yes. The system is cloud-based and we set it up and support it remotely anywhere in North America. Onsite installation is available in Indian River, St. Lucie, Martin, Palm Beach and Broward Counties.' },
+];
+const videos = [
+  { file: 'voip-uc-platform', title: 'The platform', blurb: 'One unified system for calls, chat, video and meetings.' },
+  { file: 'voip-mobile-app', title: 'Mobile app', blurb: 'Your cell phone becomes your office phone, with your private number protected.' },
+  { file: 'voip-uc-client', title: 'Desktop & browser', blurb: 'Calls, voicemail, chat and video meetings right in your browser.' },
+  { file: 'voip-sms', title: 'Business texting', blurb: 'Text customers and coworkers from your business number.' },
 ];
 const faqLd = {
   '@context': 'https://schema.org',
@@ -19,7 +25,7 @@ const faqLd = {
   slug="voip"
   title="Business VoIP Phone Systems"
   seoTitle={`Business VoIP Phone System, $${seat} per Seat`}
-  description={`All-inclusive cloud phone system for small businesses at $${seat} per seat per month: desk phones or softphone apps, auto attendant, voicemail to email, conference bridge, toll-free numbers and number porting.`}
+  description={`All-inclusive cloud phone system for small businesses at $${seat} per seat per month: desk phones or softphone apps, auto attendant, voicemail to email, conference bridge and toll-free numbers.`}
   eyebrow="All-inclusive cloud phone system"
   lead={`A full-service business phone system for $${seat} per seat per month. Use a desk phone, your computer or a mobile app, all on the same business number, supported by the same team that runs your network.`}
 >
@@ -28,21 +34,36 @@ const faqLd = {
   <h2>Phones that just work</h2>
   <p>VoIP call quality depends on the network underneath it. Because we design and support networks too, we set up your phone system and the network it runs on together, so calls stay clear and nobody's left pointing fingers between the phone company and the IT company.</p>
 
-  <div class="price-card">
+  <div class="price-card happy-price">
     <p class="price-big">${seat}<small>/seat/month</small></p>
     <ul class="ticks">
       <li>Full-service, cloud-based phone system with nothing to maintain on site</li>
       <li>Hard phone (desk phone) or softphone (computer, tablet or mobile app)</li>
       <li>Caller ID, call forwarding and 3-way calling included at no extra cost</li>
       <li>Auto attendant, ring groups, call routing and voicemail to email</li>
-      <li>Number porting from your current carrier</li>
+      <li>Number porting from your current carrier (additional fee may apply)</li>
       <li>Setup, training and ongoing changes handled by our team</li>
     </ul>
     <p class="note">Desk phone hardware quoted separately. Add VoIP to a managed IT estimate on our <a href="/pricing">pricing page</a>.</p>
   </div>
 
+  <section class="happy-videos">
+    <h2>See it in action</h2>
+    <p>Short tours of what your team gets with our cloud phone system.</p>
+    <div class="video-grid">
+      {videos.map((v) => (
+        <figure class="video-card">
+          <video controls preload="none" playsinline poster={`/videos/${v.file}.jpg`} width="1280" height="720">
+            <source src={`/videos/${v.file}.mp4`} type="video/mp4" />
+          </video>
+          <figcaption><strong>{v.title}</strong><span>{v.blurb}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
   <h2>Everything a business phone system should do</h2>
-  <div class="feature-list">
+  <div class="feature-list happy-features">
     <div><h3>Work from anywhere</h3><p>Make and take business calls from your desk phone, computer, tablet or mobile app, so remote and traveling staff never miss a call.</p></div>
     <div><h3>Call management</h3><p>Auto attendant menus, ring groups, business-hours routing, call forwarding and voicemail delivered to email.</p></div>
     <div><h3>Call center features</h3><p>Call queues so incoming calls are shared across your team and answered in order.</p></div>

@@ -58,10 +58,10 @@ const money = (n) => `$${n.toFixed(2)}`;
 
             <fieldset>
               <legend><span class="step">3</span> Add-ons <span class="hint">(optional)</span></legend>
-              <label class="choice addon"><input id="q-av" type="checkbox" name="antivirus" value="Yes" /> <span><strong>Live anti-virus</strong>, {money(p.addOns.antivirus.price)} per Windows device. Not available for Macs or Chromebooks.</span></label>
-              <label class="choice addon"><input id="q-train" type="checkbox" name="security_training" value="Yes" /> <span><strong>Security awareness training</strong>: monthly staff training videos and phishing email testing, {money(p.addOns.training.price)} per user.</span></label>
+              <label class="choice addon"><input id="q-av" type="checkbox" name="antivirus" value="Yes" /> <span><strong>Live anti-virus</strong> for Windows computers and servers. Not available for Macs or Chromebooks.</span></label>
+              <label class="choice addon"><input id="q-train" type="checkbox" name="security_training" value="Yes" /> <span><strong>Security awareness training</strong>: monthly staff training videos and phishing email testing.</span></label>
               <div class="field indent" id="users-wrap" hidden><label for="q-users">Number of users to train</label><input id="q-users" name="users" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
-              <label class="choice addon"><input id="q-voip" type="checkbox" name="voip" value="Yes" /> <span><strong>Cloud VoIP phone system</strong>, {money(p.addOns.voip.price)} per seat. <a href="/voip">Learn more</a></span></label>
+              <label class="choice addon"><input id="q-voip" type="checkbox" name="voip" value="Yes" /> <span><strong>Cloud VoIP phone system</strong>: full-service business phones. <a href="/voip">Learn more</a></span></label>
               <div class="field indent" id="seats-wrap" hidden><label for="q-seats">Phone seats</label><input id="q-seats" name="voip_seats" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
             </fieldset>
 
@@ -104,6 +104,9 @@ const money = (n) => `$${n.toFixed(2)}`;
           <li><strong>With onsite support</strong>{money(p.onsiteRate)} per device per month</li>
           <li><strong>Servers &amp; cloud services</strong>Priced the same as devices</li>
           <li><strong>Minimum</strong>{p.minimumUnits} devices, servers or cloud services</li>
+          <li><strong>Live anti-virus</strong>{money(p.addOns.antivirus.price)} per Windows device</li>
+          <li><strong>Security awareness training</strong>{money(p.addOns.training.price)} per user</li>
+          <li><strong>Cloud VoIP</strong>{money(p.addOns.voip.price)} per seat</li>
           <li><strong>Onboarding</strong>{p.setupFee === 0 ? 'Currently waived' : money(p.setupFee)}</li>
         </ul>
         <h3>What's included</h3>

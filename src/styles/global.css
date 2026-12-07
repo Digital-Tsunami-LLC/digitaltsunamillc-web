@@ -261,3 +261,26 @@ ul.ticks.small li { font-size: .93rem; color: var(--muted); }
   .site-header .dropdown > ul { display: none !important; }
   .site-header nav a { font-size: .92rem; }
 }
+
+/* Happy accents (VoIP page) */
+:root { --sun: #ffb703; --mint: #22c3a6; --coral: #ff6b6b; --violet: #7c6cff; }
+.happy-price { border: 0; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--orange), var(--sun), var(--mint), var(--teal), var(--violet)) border-box; border: 3px solid transparent; }
+.happy-price .price-big { background: linear-gradient(90deg, var(--orange), #ff8f3d 40%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.happy-price .price-big small { -webkit-text-fill-color: var(--muted); }
+.happy-videos { margin: 2.5rem 0; padding: 2rem; border-radius: 18px; background: linear-gradient(135deg, #fff4e6 0%, #e9f8ff 45%, #eafaf5 75%, #f1efff 100%); }
+.happy-videos h2 { margin-top: 0; }
+.video-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1.2rem; }
+.video-card { margin: 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(14,55,89,.12); }
+.video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0e3759; }
+.video-card figcaption { padding: .8rem 1rem 1rem; font-size: .93rem; color: var(--muted); }
+.video-card figcaption strong { display: block; color: var(--navy-900); font-size: 1rem; margin-bottom: .15rem; }
+.video-card:nth-child(1) { border-top: 4px solid var(--orange); }
+.video-card:nth-child(2) { border-top: 4px solid var(--mint); }
+.video-card:nth-child(3) { border-top: 4px solid var(--violet); }
+.video-card:nth-child(4) { border-top: 4px solid var(--sun); }
+.happy-features > div:nth-child(4n+1) { border-left-color: var(--orange); }
+.happy-features > div:nth-child(4n+2) { border-left-color: var(--mint); }
+.happy-features > div:nth-child(4n+3) { border-left-color: var(--violet); }
+.happy-features > div:nth-child(4n+4) { border-left-color: var(--sun); }
+.happy-features > div { background: #fbfcff; border-radius: 0 10px 10px 0; padding: .9rem 1rem; }
+@media (max-width: 520px) { .happy-videos { padding: 1.2rem; } }
