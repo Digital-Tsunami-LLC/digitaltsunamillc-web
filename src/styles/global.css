@@ -152,7 +152,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
   .login-link { display: none; }
   .nav-login-m { display: list-item; }
   .header-inner > .btn { margin-left: auto; }
-  .site-header ul { gap: .3rem 1rem; }
+  .site-header ul { gap: .3rem .85rem; }
+  .site-header nav a { font-size: .9rem; }
 }
 
 /* FAQ */
@@ -219,3 +220,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
 .cta-band > div { max-width: 62ch; }
 .lang-note { margin-top: 1.4rem; font-size: .95rem; color: #b9d8f2; }
 .lang-note span { color: #fff; font-weight: 700; }
+@media (max-width: 380px) {
+  .site-header ul { gap: .3rem .6rem; }
+  .site-header nav a { font-size: .84rem; }
+}

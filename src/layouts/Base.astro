@@ -106,6 +106,7 @@ const jsonLd = {
         </a>
         <nav aria-label="Main">
           <ul>
+            <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
             <li class="dropdown">
               <a href="/services" aria-current={inServices ? 'page' : undefined}>Services</a>
               <ul>
@@ -154,7 +155,7 @@ const jsonLd = {
           <p class="foot-h">Our other sites</p>
           <p>{sisterSites.map((s) => <><a href={s.url} rel="noopener">{s.name}</a><br /></>)}</p>
           <p class="foot-h">Company</p>
-          <p><a href="/about">About</a><br /><a href="/contact">Contact</a><br /><a href="/privacy">Privacy</a><br /><a href={site.social.facebook} rel="noopener">Facebook</a></p>
+          <p><a href="/">Home</a><br /><a href="/about">About</a><br /><a href="/contact">Contact</a><br /><a href="/privacy">Privacy</a><br /><a href={site.social.facebook} rel="noopener">Facebook</a></p>
         </div>
       </div>
       <div class="wrap copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
