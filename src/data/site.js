@@ -8,11 +8,10 @@ export const site = {
   email: 'info@digitaltsunamillc.com',
   phone: '561-570-5414',
   phoneHref: 'tel:+15615705414',
+  // Street address intentionally not published (Will's request).
   address: {
-    street: '488 SW Copperfield Ave',
     city: 'Port St. Lucie',
     region: 'FL',
-    zip: '34953',
   },
   hours: 'Monday to Friday, 9:00 AM to 5:00 PM',
   afterHours: '24/7/365 support for contracted clients (after hours and weekends at a discounted rate)',
