@@ -81,6 +81,7 @@ const faqLd = {
             <fieldset>
               <legend><span class="step">3</span> Add-ons <span class="hint">(optional)</span></legend>
               <label class="choice addon"><input id="q-av" type="checkbox" name="antivirus" value="Yes" /> <span><strong>Live anti-virus</strong> for Windows computers and servers. Not available for Macs or Chromebooks.</span></label>
+              <div class="field indent" id="av-wrap" hidden><label for="q-avcount">How many Windows PCs, laptops and servers need protection?</label><input id="q-avcount" name="antivirus_devices" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
               <label class="choice addon"><input id="q-train" type="checkbox" name="security_training" value="Yes" /> <span><strong>Security awareness training</strong>: monthly staff training videos and phishing email testing.</span></label>
               <div class="field indent" id="users-wrap" hidden><label for="q-users">Number of users to train</label><input id="q-users" name="users" type="number" min="0" step="1" value="5" inputmode="numeric" /></div>
               <label class="choice addon"><input id="q-voip" type="checkbox" name="voip" value="Yes" /> <span><strong>Cloud VoIP phone system</strong>: full-service business phones. <a href="/voip">Learn more</a></span></label>
@@ -160,9 +161,14 @@ const faqLd = {
     function toggle() {
       const np = f.querySelector('input[name="nonprofit"]:checked').value === 'Yes';
       $('np-msg').hidden = !np; $('biz').hidden = np;
+      const avWas = $('av-wrap').hidden;
+      $('av-wrap').hidden = !$('q-av').checked;
+      // Start the count at the Windows computers + servers entered above, until the visitor changes it.
+      if (avWas && $('q-av').checked && !$('q-avcount').dataset.touched) $('q-avcount').value = num('q-win') + num('q-srv');
       $('users-wrap').hidden = !$('q-train').checked;
       $('seats-wrap').hidden = !$('q-voip').checked;
     }
+    $('q-avcount').addEventListener('input', () => { $('q-avcount').dataset.touched = '1'; });
     f.addEventListener('change', toggle); toggle();
 
     function calc() {
@@ -189,7 +195,7 @@ const faqLd = {
         if (cloud) add('Cloud services (Microsoft 365 / Google Workspace)' + tag, cloud, rate);
         if (units < p.minimumUnits) add(`Minimum of ${p.minimumUnits} managed units`, p.minimumUnits - units, rate);
       }
-      if ($('q-av').checked && win + srv) add('Live anti-virus (Windows computers + servers)', win + srv, p.addOns.antivirus.price);
+      if ($('q-av').checked && num('q-avcount')) add('Live anti-virus (Windows PCs, laptops + servers)', num('q-avcount'), p.addOns.antivirus.price);
       if ($('q-train').checked && num('q-users')) add('Security awareness training: monthly videos + phishing tests (users)', num('q-users'), p.addOns.training.price);
       if ($('q-voip').checked && num('q-seats')) add('Cloud VoIP phone seats', num('q-seats'), p.addOns.voip.price);
       if (p.setupFee) add('Onboarding (one-time, shown monthly)', 1, p.setupFee / 12);
