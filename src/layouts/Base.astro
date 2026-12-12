@@ -16,7 +16,7 @@ const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
 
 const fullTitle = title
   ? (title.length + site.name.length + 3 <= 62 ? `${title} | ${site.name}` : title)
-  : 'Managed IT & Cybersecurity for Small Businesses | Digital Tsunami LLC';
+  : 'Small Business Managed IT & Cybersecurity | Digital Tsunami';
 const path = cleanPath(Astro.url.pathname);
 const canonical = new URL(path, site.url).href;
 const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
