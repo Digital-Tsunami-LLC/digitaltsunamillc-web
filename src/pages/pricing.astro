@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { pricing, included, headline, onsiteCounties } from '../data/pricing.js';
+import { pricing, nonprofitPricing, included, headline, onsiteCounties } from '../data/pricing.js';
 const p = pricing;
 const money = (n) => `$${n.toFixed(2)}`;
 const faqs = [
@@ -10,7 +10,7 @@ const faqs = [
   { q: 'Is there a minimum?', a: `Yes. Agreements start at ${p.minimumUnits} managed units (computers, servers and cloud services such as a Microsoft 365 tenant combined).` },
   { q: 'Do larger offices get a lower rate?', a: `Yes. With remote support, the rate drops to ${money(p.volumeRate)} per unit on every unit once you have more than ${p.volumeThreshold}.` },
   { q: 'Is the price on the calculator final?', a: 'It is an estimate. Your final price is confirmed after a free network evaluation.' },
-  { q: 'Do you offer nonprofit pricing?', a: 'Yes. We offer discounted support for nonprofit organizations, priced for each one. Choose "Yes" for nonprofit on the calculator to request a quote.' },
+  { q: 'Do you offer nonprofit pricing?', a: 'Yes. Nonprofit organizations get discounted rates. Choose "Yes, we\'re a nonprofit" on the calculator and your estimate uses nonprofit pricing right away.' },
 ];
 const faqLd = {
   '@context': 'https://schema.org',
@@ -45,6 +45,7 @@ const faqLd = {
           <input type="hidden" name="estimate_monthly" value="" />
           <input type="hidden" name="estimate_annual" value="" />
           <input type="hidden" name="estimate_breakdown" value="" />
+          <input type="hidden" name="pricing_type" value="Business" />
           <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
 
           <fieldset>
@@ -56,9 +57,8 @@ const faqLd = {
           </fieldset>
 
           <div id="np-msg" class="np-msg" hidden>
-            <h3>Nonprofits receive special pricing</h3>
-            <p>We offer discounted support for nonprofit organizations, so pricing is tailored to each one. Tell us about your organization and we'll send you a quote.</p>
-            <a class="btn" href="/contact?service=nonprofits">Request nonprofit pricing</a>
+            <h3>Nonprofit pricing applied</h3>
+            <p>Your estimate will use our discounted nonprofit rates. Answer the questions below to see your price right away.</p>
           </div>
 
           <div id="biz">
@@ -113,7 +113,7 @@ const faqLd = {
           <p class="headline-benefit">Includes {headline.charAt(0).toLowerCase() + headline.slice(1)}</p>
           <p class="note">This is an estimate based on your answers. We confirm your final price after a free network evaluation.</p>
           <div class="hero-actions">
-            <a class="btn" href="/contact?service=managed-it">Book my free evaluation</a>
+            <a class="btn" id="r-book" href="/contact?service=managed-it">Book my free evaluation</a>
             <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
           </div>
           <p class="note"><a href="#" id="r-edit">Change my answers</a></p>
@@ -131,6 +131,7 @@ const faqLd = {
           <li><strong>Live anti-virus</strong>{money(p.addOns.antivirus.price)} per Windows device</li>
           <li><strong>Security awareness training</strong>{money(p.addOns.training.price)} per user</li>
           <li><strong>Cloud VoIP</strong>{money(p.addOns.voip.price)} per seat</li>
+          <li><strong>Nonprofits</strong>Discounted rates, shown in your estimate</li>
           <li><strong>Onboarding</strong>{p.setupFee === 0 ? 'Currently waived' : money(p.setupFee)}</li>
         </ul>
         <h3>What's included</h3>
@@ -152,7 +153,7 @@ const faqLd = {
   </section>
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-  <script define:vars={{ p }}>
+  <script define:vars={{ p: pricing, np: nonprofitPricing }}>
     const f = document.getElementById('quote');
     const $ = (id) => document.getElementById(id);
     const num = (id) => Math.max(0, Math.floor(Number($(id).value) || 0));
@@ -160,7 +161,7 @@ const faqLd = {
 
     function toggle() {
       const np = f.querySelector('input[name="nonprofit"]:checked').value === 'Yes';
-      $('np-msg').hidden = !np; $('biz').hidden = np;
+      $('np-msg').hidden = !np;
       const avWas = $('av-wrap').hidden;
       $('av-wrap').hidden = !$('q-av').checked;
       // Start the count at the Windows computers + servers entered above, until the visitor changes it.
@@ -172,6 +173,8 @@ const faqLd = {
     f.addEventListener('change', toggle); toggle();
 
     function calc() {
+      const isNp = f.querySelector('input[name="nonprofit"]:checked').value === 'Yes';
+      const R = isNp ? np : p;
       const win = num('q-win'), mac = num('q-mac'), srv = num('q-srv'), cloud = num('q-cloud');
       const onsite = $('q-onsite').checked;
       const units = win + mac + srv + cloud;
@@ -181,26 +184,26 @@ const faqLd = {
 
       if (onsite) {
         const local = win + mac + srv;
-        const localRate = p.onsiteRate;
-        const cloudRate = p.cloudAlwaysRemote ? p.remoteRate : p.onsiteRate;
+        const localRate = R.onsiteRate;
+        const cloudRate = R.cloudAlwaysRemote ? R.remoteRate : R.onsiteRate;
         if (win + mac) add('Computers, onsite + remote support', win + mac, localRate);
         if (srv) add('Servers, onsite + remote support', srv, localRate);
         if (cloud) add('Cloud services (Microsoft 365 / Google Workspace)', cloud, cloudRate);
-        if (units < p.minimumUnits) add(`Minimum of ${p.minimumUnits} managed units`, p.minimumUnits - units, localRate);
+        if (units < R.minimumUnits) add(`Minimum of ${R.minimumUnits} managed units`, R.minimumUnits - units, localRate);
       } else {
-        const rate = units > p.volumeThreshold ? p.volumeRate : p.remoteRate;
-        const tag = units > p.volumeThreshold ? ` (volume rate, over ${p.volumeThreshold})` : '';
+        const rate = units > R.volumeThreshold ? R.volumeRate : R.remoteRate;
+        const tag = units > R.volumeThreshold && R.volumeRate !== R.remoteRate ? ` (volume rate, over ${R.volumeThreshold})` : '';
         if (win + mac) add('Computers, remote support' + tag, win + mac, rate);
         if (srv) add('Servers, remote support' + tag, srv, rate);
         if (cloud) add('Cloud services (Microsoft 365 / Google Workspace)' + tag, cloud, rate);
-        if (units < p.minimumUnits) add(`Minimum of ${p.minimumUnits} managed units`, p.minimumUnits - units, rate);
+        if (units < R.minimumUnits) add(`Minimum of ${R.minimumUnits} managed units`, R.minimumUnits - units, rate);
       }
-      if ($('q-av').checked && num('q-avcount')) add('Live anti-virus (Windows PCs, laptops + servers)', num('q-avcount'), p.addOns.antivirus.price);
-      if ($('q-train').checked && num('q-users')) add('Security awareness training: monthly videos + phishing tests (users)', num('q-users'), p.addOns.training.price);
-      if ($('q-voip').checked && num('q-seats')) add('Cloud VoIP phone seats', num('q-seats'), p.addOns.voip.price);
+      if ($('q-av').checked && num('q-avcount')) add('Live anti-virus (Windows PCs, laptops + servers)', num('q-avcount'), R.addOns.antivirus.price);
+      if ($('q-train').checked && num('q-users')) add('Security awareness training: monthly videos + phishing tests (users)', num('q-users'), R.addOns.training.price);
+      if ($('q-voip').checked && num('q-seats')) add('Cloud VoIP phone seats', num('q-seats'), R.addOns.voip.price);
       if (p.setupFee) add('Onboarding (one-time, shown monthly)', 1, p.setupFee / 12);
       total = Math.round(total * 100) / 100;
-      return { total, lines };
+      return { total, lines, isNp };
     }
 
     f.addEventListener('submit', async (e) => {
@@ -216,7 +219,10 @@ const faqLd = {
         err.hidden = false; $('q-win').focus(); return;
       }
       err.hidden = true;
-      const { total, lines } = calc();
+      const { total, lines, isNp } = calc();
+      f.pricing_type.value = isNp ? 'Nonprofit' : 'Business';
+      f.subject.value = (isNp ? 'Nonprofit pricing estimate' : 'Pricing estimate') + ' from digitaltsunamillc.com (%{submissionId})';
+      $('r-book').href = isNp ? '/contact?service=nonprofits' : '/contact?service=managed-it';
       f.estimate_monthly.value = usd(total);
       f.estimate_annual.value = usd(total * 12);
       f.estimate_breakdown.value = lines.map(([l, q, r, a]) => `${l}: ${q} x ${usd(r)} = ${usd(a)}`).join('\n');
@@ -225,7 +231,7 @@ const faqLd = {
       $('r-annual').textContent = usd(total * 12);
       $('r-lines').innerHTML = lines.map(([l, q, r, a]) =>
         `<tr><td>${l}</td><td class="num">${q} × ${usd(r)}</td><td class="num">${usd(a)}</td></tr>`).join('') +
-        `<tr class="tot"><td>Estimated monthly total</td><td></td><td class="num">${usd(total)}</td></tr>`;
+        `<tr class="tot"><td>Estimated monthly total${isNp ? ' (nonprofit pricing)' : ''}</td><td></td><td class="num">${usd(total)}</td></tr>`;
 
       try {
         await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
