@@ -4,9 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Keep search engines out until launch. Set to "true" in Netlify (Project configuration > Environment variables)
-  # on launch day, then redeploy. While unset, every page is noindex and robots.txt blocks crawling.
-  # PUBLIC_SITE_LIVE = "true"
+  # Site is live and indexable. To hide it from search engines again, set PUBLIC_SITE_LIVE = "false" and redeploy.
 
 [[headers]]
   for = "/*"

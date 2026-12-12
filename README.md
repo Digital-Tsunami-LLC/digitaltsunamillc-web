@@ -19,8 +19,8 @@ npm run build    # outputs to dist/
 
 ## Launch switch (search engines)
 
-Until launch, every page is `noindex` and `robots.txt` blocks crawling. On launch day set the environment variable
-`PUBLIC_SITE_LIVE=true` in Netlify (Project configuration > Environment variables) and redeploy.
+The site launched on 2026-12-12 and is indexable. To hide it from search engines again (for example, for a staging copy),
+set the environment variable `PUBLIC_SITE_LIVE=false` in Netlify and redeploy.
 
 ## Forms
 

@@ -10,8 +10,8 @@ const {
   breadcrumbs = null,
 } = Astro.props;
 
-// Pre-launch: every page is noindex until PUBLIC_SITE_LIVE=true is set in Netlify.
-const live = import.meta.env.PUBLIC_SITE_LIVE === 'true';
+// Site is live (launched 2026-12-12). Set PUBLIC_SITE_LIVE=false to hide it from search engines again.
+const live = import.meta.env.PUBLIC_SITE_LIVE !== 'false';
 const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
 
 const fullTitle = title
