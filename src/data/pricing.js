@@ -21,6 +21,22 @@ export const pricing = {
   setupFeeNote: 'Onboarding fee currently waived',
 };
 
+// Nonprofit rates (Will, 2026-12-12). NOT listed anywhere on the site: used only to build a
+// nonprofit visitor's estimate in the /pricing calculator. No volume discount.
+export const nonprofitPricing = {
+  remoteRate: 100.0,          // per managed unit, remote support
+  volumeRate: 100.0,          // no volume discount above volumeThreshold
+  volumeThreshold: 30,
+  onsiteRate: 105.0,          // per managed unit with onsite support
+  cloudAlwaysRemote: true,    // same rule as business pricing
+  minimumUnits: 5,
+  addOns: {
+    antivirus: { price: 3.85 },
+    training: { price: 4.5 },
+    voip: { price: 19.99 },
+  },
+};
+
 // Headline benefit, shown highlighted above the included list.
 export const headline = 'Unlimited support time, Monday to Friday, 9:00 AM to 5:00 PM';
 
