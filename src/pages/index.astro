@@ -27,7 +27,7 @@ import { site, services, sisterSites, vendors } from '../data/site.js';
       </div>
       <div class="grid grid-3" style="margin-top:2.5rem">
         {services.map((s) => (
-          <a class="card service-card" href={`/${s.slug}`}>
+          <a class="card service-card" href={s.href ?? `/${s.slug}`}>
             <div class="icon"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.summary}</p>

@@ -14,7 +14,7 @@ import { services } from '../data/site.js';
   <section>
     <div class="wrap grid grid-3">
       {services.map((s) => (
-        <a class="card service-card" href={`/${s.slug}`}>
+        <a class="card service-card" href={s.href ?? `/${s.slug}`}>
           <div class="icon"><Icon name={s.icon} /></div>
           <h2 style="font-size:1.2rem">{s.title}</h2>
           <p>{s.summary}</p>
