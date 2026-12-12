@@ -71,3 +71,12 @@
 /feed/*                               /                      301!
 /wp-admin/*                           /                      301!
 /wp-login.php                         /                      301!
+
+# Added 2026-12-12 from Search Console history: old URLs not yet covered
+/how-to-keep-your-remote-team-connected/        /managed-it            301!
+/managed-it-team-or-a-cto-whats-right-for-me/   /it-consulting         301!
+/will-security-cameras-add-value-to-your-home/  /network-wireless      301!
+/wp-content/*                                   /                      301!
+# Old WordPress sitemap addresses -> new sitemap index
+/sitemap.xml                                    /sitemap-index.xml     301!
+/sitemap_index.xml                              /sitemap-index.xml     301!
