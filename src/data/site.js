@@ -44,6 +44,7 @@ export const services = [
   },
   {
     slug: 'cybersecurity',
+    href: 'https://dtcybersecurity.com/', // Cybersecurity lives on the sister site (Will, 2026-12-12)
     nav: 'Cybersecurity',
     title: 'Cybersecurity',
     summary: 'Firewalls, endpoint protection, email security, MFA and staff training that keep attackers out and insurers happy.',

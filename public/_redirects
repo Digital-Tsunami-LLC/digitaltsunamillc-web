@@ -5,9 +5,9 @@
 /it-services/                         /managed-it            301!
 /it-services/project-management/      /it-consulting         301!
 /computer-repair/                     /managed-it            301!
-/spyware-virus-removal/               /cybersecurity         301!
+/spyware-virus-removal/               https://dtcybersecurity.com/         301!
 /wireless-networking/                 /network-wireless      301!
-/network-security/                    /cybersecurity         301!
+/network-security/                    https://dtcybersecurity.com/         301!
 /dt-tech-bmr-ransomware-defense/      /backup-recovery       301!
 /voip-solutions/                      /voip                  301!
 /voip-phones/                         /voip                  301!
@@ -51,12 +51,12 @@
 /it-services/*                        /managed-it            301!
 
 # Retired city pages: cybersecurity and virus removal
-/cybersecurity-services-boynton-beach/  /cybersecurity  301!
-/cybersecurity-services-port-st-lucie/  /cybersecurity  301!
-/cybersecurity-services-fort-pierce/  /cybersecurity  301!
-/cybersecurity-services-delray-beach/  /cybersecurity  301!
-/cybersecurity-services-boca-raton/  /cybersecurity  301!
-/spyware-virus-removal/*              /cybersecurity         301!
+/cybersecurity-services-boynton-beach/  https://dtcybersecurity.com/  301!
+/cybersecurity-services-port-st-lucie/  https://dtcybersecurity.com/  301!
+/cybersecurity-services-fort-pierce/  https://dtcybersecurity.com/  301!
+/cybersecurity-services-delray-beach/  https://dtcybersecurity.com/  301!
+/cybersecurity-services-boca-raton/  https://dtcybersecurity.com/  301!
+/spyware-virus-removal/*              https://dtcybersecurity.com/         301!
 
 # Retired city pages: security cameras (service retired)
 /security-cameras/*                   /network-wireless      301!
@@ -71,3 +71,16 @@
 /feed/*                               /                      301!
 /wp-admin/*                           /                      301!
 /wp-login.php                         /                      301!
+
+# Added 2026-12-12 from Search Console history: old URLs not yet covered
+/how-to-keep-your-remote-team-connected/        /managed-it            301!
+/managed-it-team-or-a-cto-whats-right-for-me/   /it-consulting         301!
+/will-security-cameras-add-value-to-your-home/  /network-wireless      301!
+/wp-content/*                                   /                      301!
+# Old WordPress sitemap addresses -> new sitemap index
+/sitemap.xml                                    /sitemap-index.xml     301!
+/sitemap_index.xml                              /sitemap-index.xml     301!
+
+# Cybersecurity lives on DT Cyber Security (Will, 2026-12-12)
+/cybersecurity                                  https://dtcybersecurity.com/   301!
+/cybersecurity/*                                https://dtcybersecurity.com/   301!

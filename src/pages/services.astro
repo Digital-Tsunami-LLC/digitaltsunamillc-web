@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data/site.js';
 ---
-<Base title="IT Services" description="Managed IT, IT consulting, cybersecurity, network and Wi-Fi, Microsoft 365, backup and disaster recovery, and business VoIP for small businesses and nonprofits in the Treasure Coast and South Florida." breadcrumbs={[{ name: 'Services', url: '/services' }]}>
+<Base title="IT Services" description="Managed IT, IT consulting, cybersecurity, networking, Microsoft 365, backup and business VoIP for small businesses and nonprofits, supported remotely anywhere." breadcrumbs={[{ name: 'Services', url: '/services' }]}>
   <section class="hero page-hero">
     <div class="wrap">
       <p class="eyebrow">Services</p>
@@ -14,7 +14,7 @@ import { services } from '../data/site.js';
   <section>
     <div class="wrap grid grid-3">
       {services.map((s) => (
-        <a class="card service-card" href={`/${s.slug}`}>
+        <a class="card service-card" href={s.href ?? `/${s.slug}`}>
           <div class="icon"><Icon name={s.icon} /></div>
           <h2 style="font-size:1.2rem">{s.title}</h2>
           <p>{s.summary}</p>

@@ -4,8 +4,21 @@ import { site } from '../data/site.js';
 import { pricing, included, headline, onsiteCounties } from '../data/pricing.js';
 const p = pricing;
 const money = (n) => `$${n.toFixed(2)}`;
+const faqs = [
+  { q: 'Do you serve customers outside Florida?', a: `Yes. Our managed IT service is delivered remotely, so we support businesses and nonprofits anywhere in North America at ${money(p.remoteRate)} per device per month. Onsite support is available in ${onsiteCounties.slice(0, -1).join(', ')} and ${onsiteCounties.at(-1)} Counties, Florida.` },
+  { q: 'What does "unlimited support time" mean?', a: 'There is no cap on support hours Monday to Friday, 9:00 AM to 5:00 PM. Contracted clients also get 24/7/365 support, with after-hours and weekend work at a discounted rate.' },
+  { q: 'Is there a minimum?', a: `Yes. Agreements start at ${p.minimumUnits} managed units (computers, servers and cloud services such as a Microsoft 365 tenant combined).` },
+  { q: 'Do larger offices get a lower rate?', a: `Yes. With remote support, the rate drops to ${money(p.volumeRate)} per unit on every unit once you have more than ${p.volumeThreshold}.` },
+  { q: 'Is the price on the calculator final?', a: 'It is an estimate. Your final price is confirmed after a free network evaluation.' },
+  { q: 'Do you offer nonprofit pricing?', a: 'Yes. We offer discounted support for nonprofit organizations, priced for each one. Choose "Yes" for nonprofit on the calculator to request a quote.' },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
-<Base title="Get Your Price: Managed IT Pricing" description="See what managed IT support costs for your business. Enter your devices and users to get an estimated monthly price on an annual agreement. No sales call needed." breadcrumbs={[{ name: 'Pricing', url: '/pricing' }]}>
+<Base title="Get Your Price: Managed IT Pricing" description="See what managed IT support costs. Enter your devices and users to get an estimated monthly price on an annual agreement. No sales call needed." breadcrumbs={[{ name: 'Pricing', url: '/pricing' }]}>
   <section class="hero page-hero">
     <div class="wrap">
       <p class="eyebrow">Transparent pricing</p>
@@ -127,6 +140,16 @@ const money = (n) => `$${n.toFixed(2)}`;
       </aside>
     </div>
   </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pricing questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
   <script define:vars={{ p }}>
     const f = document.getElementById('quote');

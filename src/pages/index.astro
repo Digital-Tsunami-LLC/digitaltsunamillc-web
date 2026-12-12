@@ -4,11 +4,11 @@ import Icon from '../components/Icon.astro';
 import NistCta from '../components/NistCta.astro';
 import { site, services, sisterSites, vendors } from '../data/site.js';
 ---
-<Base description="Managed IT services, IT consulting, cybersecurity, Microsoft 365, backup and business VoIP for small businesses and nonprofits. Remote support anywhere, onsite in Indian River, St. Lucie, Martin, Palm Beach and Broward Counties.">
+<Base description="Managed IT, cybersecurity, Microsoft 365 and VoIP for small businesses and nonprofits. Remote support anywhere; onsite on the Treasure Coast and South Florida.">
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Managed IT · Cybersecurity · Remote support anywhere</p>
-      <h1>Business IT that works as hard as you do.</h1>
+      <h1>Managed IT and cybersecurity that works as hard as you do.</h1>
       <p class="lead">Digital Tsunami is the IT department for small businesses and nonprofits, wherever they are. We support you remotely anywhere in North America, with onsite service in Indian River, St. Lucie, Martin, Palm Beach and Broward Counties. We keep your network secure, your team productive and your data safe, with real people who answer the phone.</p>
       <div class="hero-actions">
         <a class="btn" href="/contact">Get a free network evaluation</a>
@@ -27,7 +27,7 @@ import { site, services, sisterSites, vendors } from '../data/site.js';
       </div>
       <div class="grid grid-3" style="margin-top:2.5rem">
         {services.map((s) => (
-          <a class="card service-card" href={`/${s.slug}`}>
+          <a class="card service-card" href={s.href ?? `/${s.slug}`}>
             <div class="icon"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.summary}</p>

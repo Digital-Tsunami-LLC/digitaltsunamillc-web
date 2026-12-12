@@ -16,7 +16,7 @@ const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
 
 const fullTitle = title
   ? (title.length + site.name.length + 3 <= 62 ? `${title} | ${site.name}` : title)
-  : 'Managed IT & Cybersecurity for Small Businesses | Digital Tsunami LLC';
+  : 'Small Business Managed IT & Cybersecurity | Digital Tsunami';
 const path = cleanPath(Astro.url.pathname);
 const canonical = new URL(path, site.url).href;
 const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
@@ -64,7 +64,7 @@ const jsonLd = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'IT services',
-    itemListElement: services.map((s) => ({ '@type': 'Offer', url: `${site.url}/${s.slug}`, itemOffered: { '@type': 'Service', name: s.title } })),
+    itemListElement: services.map((s) => ({ '@type': 'Offer', url: s.href ?? `${site.url}/${s.slug}`, itemOffered: { '@type': 'Service', name: s.title } })),
   },
 };
 ---
@@ -108,7 +108,7 @@ const jsonLd = {
             <li class="dropdown">
               <a href="/services" aria-current={inServices ? 'page' : undefined}>Services</a>
               <ul>
-                {services.map((s) => <li><a href={`/${s.slug}`}>{s.nav}</a></li>)}
+                {services.map((s) => <li><a href={s.href ?? `/${s.slug}`}>{s.nav}</a></li>)}
               </ul>
             </li>
             <li><a href="/pricing" aria-current={isCurrent('/pricing') ? 'page' : undefined}>Pricing</a></li>
@@ -139,7 +139,7 @@ const jsonLd = {
         </div>
         <div>
           <p class="foot-h">Services</p>
-          <p>{services.map((s) => <><a href={`/${s.slug}`}>{s.nav}</a><br /></>)}<a href="/nonprofits">Nonprofit IT</a><br /><a href="/pricing">Pricing</a></p>
+          <p>{services.map((s) => <><a href={s.href ?? `/${s.slug}`}>{s.nav}</a><br /></>)}<a href="/nonprofits">Nonprofit IT</a><br /><a href="/pricing">Pricing</a></p>
         </div>
         <div>
           <p class="foot-h">Hours</p>
