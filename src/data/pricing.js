@@ -28,7 +28,7 @@ export const nonprofitPricing = {
   volumeRate: 100.0,          // no volume discount above volumeThreshold
   volumeThreshold: 30,
   onsiteRate: 105.0,          // per managed unit with onsite support
-  cloudAlwaysRemote: true,    // same rule as business pricing
+  cloudAlwaysRemote: false,   // with onsite, cloud services are $105 too (Will, 2026-12-13)
   minimumUnits: 5,
   addOns: {
     antivirus: { price: 3.85 },
