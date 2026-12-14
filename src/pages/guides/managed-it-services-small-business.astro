@@ -1,0 +1,159 @@
+---
+// Guide: the main "managed IT services for small businesses" search (content plan, guide 1).
+// Facts from outside sources are cited in the Sources list at the bottom. Prices come from src/data/pricing.js.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.js';
+import { pricing, headline, onsiteCounties } from '../../data/pricing.js';
+
+const p = pricing;
+const money = (n) => `$${n.toFixed(2)}`;
+const counties = `${onsiteCounties.slice(0, -1).join(', ')} and ${onsiteCounties.at(-1)} Counties`;
+const path = '/guides/managed-it-services-small-business';
+const url = `${site.url}${path}`;
+const published = '2026-12-14';
+
+const title = 'What Are Managed IT Services? Small Business Guide';
+const description = 'What managed IT services include, how per-device pricing works, how it compares with break-fix or an in-house hire, and what to ask before you sign.';
+
+const faqs = [
+  { q: 'What is a managed service provider (MSP)?', a: 'A managed service provider is an outside company that looks after your technology on an ongoing basis for a fixed monthly fee: monitoring, updates, help desk support, user accounts and the network. It works like an outsourced IT department.' },
+  { q: 'How much do managed IT services cost?', a: `Most providers charge per device or per user each month. At Digital Tsunami it is ${money(p.remoteRate)} per device per month with remote support, ${money(p.volumeRate)} above ${p.volumeThreshold} devices, and ${money(p.onsiteRate)} with onsite support, on an annual agreement with a minimum of ${p.minimumUnits}. The pricing calculator gives an estimate in about two minutes.` },
+  { q: 'Is managed IT worth it for a business with fewer than 10 people?', a: 'Often, yes. Small offices rarely need a full-time IT employee, but they still need updates applied, backups checked, staff accounts managed and someone to call when something breaks. A managed plan covers that for a predictable monthly cost.' },
+  { q: 'Can managed IT be fully remote?', a: `Yes. Most day-to-day work, such as monitoring, updates, help desk and Microsoft 365 administration, is done remotely. Digital Tsunami supports clients anywhere in North America remotely, with onsite visits available in ${counties}, Florida.` },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Managed IT services for small businesses: a plain-English guide',
+  description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: published,
+  dateModified: published,
+  inLanguage: 'en-US',
+  image: `${site.url}/og-image.png`,
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#organization` },
+};
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'Services', url: '/services' }, { name: 'Managed IT Services', url: '/managed-it' }, { name: 'Managed IT guide', url: path }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Guide · Managed IT</p>
+      <h1>Managed IT services for small businesses: a plain-English guide</h1>
+      <p class="lead">What you get, what it costs, how it compares with the alternatives, and the questions worth asking before you sign anything.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose guide">
+      <div class="quick-answer">
+        <p class="qa-label">Quick answer</p>
+        <p>Managed IT services means paying an outside provider a fixed monthly fee to look after your technology on an ongoing basis: monitoring and updating computers and servers, running the help desk, managing Microsoft 365 accounts, and keeping the network and backups healthy. Most providers price per device or per user. It suits small businesses and nonprofits that need dependable IT but not a full-time IT employee.</p>
+      </div>
+
+      <h2>What managed IT services are</h2>
+      <p>Traditionally, small businesses called a technician when something broke and paid by the hour. That is the <strong>break-fix</strong> model. It looks cheap until a server fails or a laptop with no backup dies, and nobody has been watching for the warning signs.</p>
+      <p>A <strong>managed service provider (MSP)</strong> works the other way round. It takes ongoing responsibility for your systems in return for a predictable monthly fee, so it has every reason to prevent problems rather than bill for them. In practice it acts as your outsourced IT department: one team that knows your setup, your people and your vendors.</p>
+
+      <h2>What a managed IT plan usually covers</h2>
+      <p>Plans differ, so always read the list. A solid plan for a small office normally includes:</p>
+      <ul class="ticks">
+        <li><strong>Monitoring</strong> of servers, workstations and network devices, with alerts handled before users notice</li>
+        <li><strong>Patching and updates</strong> for Windows, macOS and business software, applied on a schedule</li>
+        <li><strong>Help desk support</strong> by phone and email from technicians who already know your setup</li>
+        <li><strong>User management</strong>: accounts, laptops and access set up for new staff and switched off the day someone leaves</li>
+        <li><strong>Microsoft 365 administration</strong>, including SharePoint, Teams and email settings</li>
+        <li><strong>Network care</strong>: routers, firewalls, switches and Wi-Fi</li>
+        <li><strong>Backup checks</strong> and help restoring files or systems</li>
+        <li><strong>Vendor management</strong> with your internet provider, phone carrier and software vendors</li>
+      </ul>
+      <p>Our own plan, and the full list of what is included, is on the <a href="/managed-it">managed IT services</a> page. Its headline benefit is <strong>{headline}</strong>.</p>
+
+      <h2>Managed IT vs. break-fix vs. an in-house IT person</h2>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead><tr><th></th><th>Break-fix</th><th>In-house IT hire</th><th>Managed IT (MSP)</th></tr></thead>
+          <tbody>
+            <tr><th>How you pay</th><td>By the hour, when something breaks</td><td>Salary and benefits</td><td>Fixed monthly fee</td></tr>
+            <tr><th>Prevention</th><td>Little or none</td><td>Depends on the person's time</td><td>Built into the service</td></tr>
+            <tr><th>Coverage</th><td>When a technician is free</td><td>One person, with vacations and sick days</td><td>A team, with agreed response times</td></tr>
+            <tr><th>Best fit</th><td>Very occasional, simple needs</td><td>Larger organizations</td><td>Most small businesses and nonprofits</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The options also combine. A business with its own IT person can use a managed provider for backup, after-hours cover and specialist projects.</p>
+
+      <h2>How managed IT is priced</h2>
+      <p>Most providers charge <strong>per device</strong> (each computer or server) or <strong>per user</strong>, per month, usually on an annual agreement. Watch for what is excluded: some plans cap support hours, charge extra for onsite visits, or add a large onboarding fee.</p>
+      <p>Our pricing is published, so you can compare it directly:</p>
+      <ul class="ticks">
+        <li><strong>{money(p.remoteRate)}</strong> per device per month with remote support</li>
+        <li><strong>{money(p.volumeRate)}</strong> per device per month once you have more than {p.volumeThreshold}</li>
+        <li><strong>{money(p.onsiteRate)}</strong> per device per month with onsite support in {counties}</li>
+        <li>Servers and cloud services (each Microsoft 365 or Google Workspace) priced the same as devices, with a minimum of {p.minimumUnits}</li>
+        <li>Onboarding currently waived</li>
+      </ul>
+      <p>Enter your devices and users in the <a href="/pricing">pricing calculator</a> for an estimated monthly price. Nonprofits get discounted rates; see <a href="/nonprofits">nonprofit IT support</a>.</p>
+
+      <h2>Signs it's time for managed IT</h2>
+      <ul class="ticks">
+        <li>Nobody owns IT. Updates, passwords and new-starter setups fall to whoever is least busy.</li>
+        <li>You only hear from your IT company when something has already gone wrong.</li>
+        <li>You are not sure your backups work, or when anyone last tested a restore.</li>
+        <li>Old computers are still in daily use. Microsoft ended support for Windows 10 on October 14, 2025, so those PCs no longer receive security updates unless they are enrolled in Extended Security Updates.</li>
+        <li>Your Microsoft 365 setup grew on its own, with shared passwords and former staff accounts still active.</li>
+        <li>You are growing. Microsoft's Business plans (Basic, Standard and Premium) allow up to 300 seats in total, so it pays to plan licensing as you add people.</li>
+      </ul>
+
+      <h2>Questions to ask before you sign</h2>
+      <p>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) publishes advice for customers of managed service providers. Drawing on it, ask any provider:</p>
+      <ul class="ticks">
+        <li><strong>Who is responsible for what?</strong> CISA recommends defining roles and responsibilities in the agreement itself.</li>
+        <li><strong>What response times will you commit to?</strong> Look for service levels in writing.</li>
+        <li><strong>How will you tell us about a problem or incident</strong>, and how quickly?</li>
+        <li><strong>How do your technicians access our systems?</strong> Access should be limited to what is needed, with multi-factor authentication.</li>
+        <li><strong>Where are our backups kept?</strong> CISA advises keeping copies of critical data separate from the vendor's own storage.</li>
+        <li><strong>What happens if we leave?</strong> You should get your passwords, documentation and data back.</li>
+      </ul>
+      <p>CISA's guidance also notes that a business can't hand off every IT responsibility to a vendor. A good provider will explain what stays with you.</p>
+
+      <h2>Backups: the part to get right</h2>
+      <p>CISA's backup guidance for small businesses recommends the <strong>3-2-1 rule</strong>: three copies of important files, on two different types of storage, with one copy kept off-site. It also recommends regular test restores. Ask any provider to show you a successful restore, not just a green "backup completed" status. Our <a href="/backup-recovery">backup and recovery</a> service is built around tested restores.</p>
+
+      <h2>Remote or onsite?</h2>
+      <p>Most managed IT work is done remotely: monitoring, updates, help desk, Microsoft 365 and network changes. That is why we can support businesses anywhere in North America. Some jobs still need hands on site, such as new cabling, Wi-Fi installs and replacing hardware. We offer onsite support in {counties}, Florida, an area that runs from Vero Beach and Port St. Lucie through Stuart, West Palm Beach, Delray Beach and Boca Raton to Fort Lauderdale. Spanish-speaking staff are available.</p>
+      <p>Security awareness training, phishing tests and NIST assessments are handled by our sister company, <a href="https://dtcybersecurity.com/" rel="noopener">DT Cyber Security</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+
+      <div class="cta-band" style="margin-top:2.5rem">
+        <div>
+          <h2>See what managed IT would cost you</h2>
+          <p>Get an estimated monthly price in two minutes, or talk it through with a technician.</p>
+        </div>
+        <a class="btn btn-light" href="/pricing">Get your price</a>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="sources">
+        <li>CISA, <a href="https://www.cisa.gov/sites/default/files/publications/cisa-insights_risk-considerations-for-msp-customers_508.pdf" rel="noopener">Risk Considerations for Managed Service Provider Customers</a> (CISA Insights, September 2021)</li>
+        <li>CISA, <a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" rel="noopener">Back Up Business Data</a></li>
+        <li>Microsoft Support, <a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" rel="noopener">Windows 10 support has ended on October 14, 2025</a></li>
+        <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/microsoft-365/business-premium/microsoft-365-business-faqs" rel="noopener">Microsoft 365 Business Premium frequently asked questions</a></li>
+      </ul>
+      <p class="note">Published {new Date(published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} by {site.name}.</p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Base>
