@@ -1,0 +1,133 @@
+---
+// One page per onsite county. Content in src/data/areas.js; prices from src/data/pricing.js.
+// Outside facts (hurricane season, continuity planning) are cited in Sources.
+import Base from '../../layouts/Base.astro';
+import { site, services } from '../../data/site.js';
+import { pricing, headline } from '../../data/pricing.js';
+import { areas } from '../../data/areas.js';
+
+export function getStaticPaths() {
+  return areas.map((a) => ({ params: { county: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props;
+const p = pricing;
+const money = (n) => `$${n.toFixed(0)}`;
+const path = `/service-area/${a.slug}`;
+const url = `${site.url}${path}`;
+const others = areas.filter((x) => x.slug !== a.slug);
+const cityList = `${a.cities.slice(0, -1).join(', ')} and ${a.cities.at(-1)}`;
+
+const faqs = [
+  ...a.faqs,
+  { q: `How much does managed IT cost in ${a.county}?`, a: `Remote managed IT is ${money(p.remoteRate)} per device per month (${money(p.volumeRate)} above ${p.volumeThreshold} devices). With onsite support in ${a.county} it is ${money(p.onsiteRate)} per device per month, on an annual agreement with a minimum of ${p.minimumUnits} devices, servers or cloud services. Nonprofits get discounted rates. The pricing calculator gives an estimate in about two minutes.` },
+  { q: 'Is support remote or onsite?', a: `Both. Most work, such as monitoring, updates, help desk and Microsoft 365, is done remotely so you get help right away. Onsite visits in ${a.county} cover work that needs someone in the office, such as networking, Wi-Fi, firewalls, servers and new equipment. Clients outside Florida are supported remotely.` },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: `Managed IT services in ${a.county}, Florida`,
+  serviceType: 'Managed IT services',
+  url,
+  description: a.description,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: `${a.county}, Florida` },
+    ...a.cities.map((c) => ({ '@type': 'City', name: `${c}, FL` })),
+  ],
+  availableLanguage: ['English', 'Spanish'],
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'USD',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: p.onsiteRate, priceCurrency: 'USD', unitText: 'device per month (onsite + remote support)' },
+    url: `${site.url}/pricing`,
+  },
+};
+---
+<Base title={a.title} description={a.description} breadcrumbs={[{ name: 'Service area', url: '/service-area' }, { name: a.county, url: path }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Onsite service area · {a.county}, Florida</p>
+      <h1>{a.h1}</h1>
+      <p class="lead">{a.lead}</p>
+      <div class="hero-actions">
+        <a class="btn" href="/pricing">Get your price</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="prose-wide">
+        <p class="quick-answer"><strong>Quick answer:</strong> Digital Tsunami provides managed IT services to small businesses and nonprofits in {cityList}, with onsite visits across {a.county} and remote support anywhere. Plans include {headline.charAt(0).toLowerCase() + headline.slice(1)}, from {money(p.remoteRate)} per device per month remote or {money(p.onsiteRate)} with onsite support.</p>
+
+        {a.intro.map((t) => <p>{t}</p>)}
+
+        <h2>What we look after</h2>
+        <ul class="ticks">
+          {services.map((s) => <li><a href={s.href ?? `/${s.slug}`}>{s.title}</a>: {s.summary}</li>)}
+          <li><a href="/nonprofits">Nonprofit IT</a>: discounted plans for registered nonprofits.</li>
+        </ul>
+
+        <h2>Cities we visit in {a.county}</h2>
+        <p>Onsite support is available throughout {a.county}, including:</p>
+        <ul class="city-list">
+          {a.cities.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="note">Not on the list? If you're in {a.county}, we can visit. Anywhere else in North America, we support you remotely.</p>
+
+        <h2>Pricing for {a.county} offices</h2>
+        <ul>
+          <li><strong>Remote support:</strong> {money(p.remoteRate)} per device per month ({money(p.volumeRate)} above {p.volumeThreshold} devices)</li>
+          <li><strong>With onsite support:</strong> {money(p.onsiteRate)} per device per month</li>
+          <li>Servers and cloud services (Microsoft 365 or Google Workspace) are priced the same as devices, with a minimum of {p.minimumUnits}.</li>
+          <li>Nonprofits get discounted rates, shown instantly in the calculator.</li>
+        </ul>
+        <p><a href="/pricing">Get your estimate in about two minutes →</a></p>
+
+        <h2>Ready for hurricane season</h2>
+        <p>The Atlantic hurricane season runs from June 1 to November 30, with the most storms usually between August and October. For an office in {a.county}, being ready means your data is backed up offsite, your team can work from home on Microsoft 365, and your phones can ring on cell phones if the office is closed. The federal Ready.gov site offers a free business continuity plan template, and your IT recovery steps belong in it.</p>
+        <p>We set this up as part of a managed plan: <a href="/backup-recovery">backup and disaster recovery</a>, <a href="/cloud-microsoft-365">Microsoft 365</a> for working from anywhere, and <a href="/voip">cloud VoIP</a> that follows your staff.</p>
+
+        <h2>Questions from {a.county} businesses</h2>
+        <div class="faq">
+          {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+
+        <h2>Other onsite counties</h2>
+        <p>{others.map((o, i) => <>{i > 0 && ' · '}<a href={`/service-area/${o.slug}`}>{o.county}</a></>)} · <a href="/service-area">All service areas</a></p>
+
+        <h3 class="sources-h">Sources</h3>
+        <ul class="sources small">
+          <li><a href="https://www.noaa.gov/news-release/noaa-predicts-below-normal-2026-atlantic-hurricane-season" rel="noopener">NOAA: 2026 Atlantic hurricane season outlook (season runs June 1 to November 30)</a></li>
+          <li><a href="https://www.cpc.ncep.noaa.gov/products/outlooks/hurricane2014/August/background_information.shtml" rel="noopener">NOAA Climate Prediction Center: most storms occur August to October</a></li>
+          <li><a href="https://www.ready.gov/business-continuity-planning" rel="noopener">Ready.gov: Business continuity planning (plan template)</a></li>
+        </ul>
+      </div>
+      <aside class="aside-card">
+        <h3>Talk to a real technician</h3>
+        <p class="note">No call centers. You speak with the people who will do the work.</p>
+        <ul class="contact-list">
+          <li><strong>Phone</strong><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><strong>Hours</strong>{site.hours}<br /><span class="note">{site.afterHours}</span></li>
+          <li><strong>Languages</strong>English and Spanish</li>
+          <li><strong>Onsite</strong>{a.county}, Florida</li>
+          <li><strong>Remote</strong>Anywhere in North America</li>
+        </ul>
+        <a class="btn" href="/contact?service=managed-it">Book a free network evaluation</a>
+      </aside>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Base>

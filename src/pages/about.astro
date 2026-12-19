@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { areas } from '../data/areas.js';
 import { site, sisterSites, vendors } from '../data/site.js';
 ---
 <Base title="About Digital Tsunami" description="Founded by Will and Gini, Digital Tsunami LLC is a family-friendly managed IT and cybersecurity company for small businesses and nonprofits." breadcrumbs={[{ name: 'About', url: '/about' }]}>
@@ -38,7 +39,7 @@ import { site, sisterSites, vendors } from '../data/site.js';
         <h3>At a glance</h3>
         <ul class="contact-list">
           <li><strong>Based in</strong>{site.address.city}, Florida</li>
-          <li><strong>Onsite service area</strong>{site.serviceAreas.join(', ')}</li>
+          <li><strong>Onsite service area</strong>{areas.map((a, i) => <>{i > 0 && ', '}<a href={`/service-area/${a.slug}`}>{a.county}</a></>)}</li>
           <li><strong>Remote support</strong>Across North America</li>
           <li><strong>Languages</strong>English and Spanish <span lang="es">(se habla español)</span></li>
           <li><strong>Office hours</strong>{site.hours}</li>
