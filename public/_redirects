@@ -19,35 +19,44 @@
 
 # Retired city pages: managed IT
 /custom-managed-it-aventura/  /managed-it  301!
-/custom-managed-it-greenacres/  /managed-it  301!
-/custom-managed-it-fort-lauderdale/  /managed-it  301!
-/custom-managed-it-weston/  /managed-it  301!
+/custom-managed-it-greenacres/  /service-area/palm-beach-county  301!
+/custom-managed-it-fort-lauderdale/  /service-area/broward-county  301!
+/custom-managed-it-weston/  /service-area/broward-county  301!
 /custom-managed-it-coral-gables/  /managed-it  301!
 /custom-managed-it-hialeah/  /managed-it  301!
-/custom-managed-it-plantation/  /managed-it  301!
-/custom-managed-it-parkland/  /managed-it  301!
-/custom-managed-it-sebastian/  /managed-it  301!
-/custom-managed-it-vero-beach/  /managed-it  301!
-/custom-managed-it-tamarac/  /managed-it  301!
-/custom-managed-it-margate/  /managed-it  301!
-/custom-managed-it-hollywood/  /managed-it  301!
-/custom-managed-it-sunrise/  /managed-it  301!
-/custom-managed-it-coral-springs/  /managed-it  301!
-/custom-managed-it-lake-worth/  /managed-it  301!
-/custom-managed-it-tequesta/  /managed-it  301!
-/custom-managed-it-boynton-beach/  /managed-it  301!
-/custom-managed-it-port-st-lucie/  /managed-it  301!
-/custom-managed-it-fort-pierce/  /managed-it  301!
-/custom-managed-it-palm-city/  /managed-it  301!
-/custom-managed-it-stuart/  /managed-it  301!
-/custom-managed-it-delray-beach/  /managed-it  301!
-/custom-managed-it-boca-raton/  /managed-it  301!
+/custom-managed-it-plantation/  /service-area/broward-county  301!
+/custom-managed-it-parkland/  /service-area/broward-county  301!
+/custom-managed-it-sebastian/  /service-area/indian-river-county  301!
+/custom-managed-it-vero-beach/  /service-area/indian-river-county  301!
+/custom-managed-it-tamarac/  /service-area/broward-county  301!
+/custom-managed-it-margate/  /service-area/broward-county  301!
+/custom-managed-it-hollywood/  /service-area/broward-county  301!
+/custom-managed-it-sunrise/  /service-area/broward-county  301!
+/custom-managed-it-coral-springs/  /service-area/broward-county  301!
+/custom-managed-it-lake-worth/  /service-area/palm-beach-county  301!
+/custom-managed-it-tequesta/  /service-area/palm-beach-county  301!
+/custom-managed-it-boynton-beach/  /service-area/palm-beach-county  301!
+/custom-managed-it-port-st-lucie/  /service-area/st-lucie-county  301!
+/custom-managed-it-fort-pierce/  /service-area/st-lucie-county  301!
+/custom-managed-it-palm-city/  /service-area/martin-county  301!
+/custom-managed-it-stuart/  /service-area/martin-county  301!
+/custom-managed-it-delray-beach/  /service-area/palm-beach-county  301!
+/custom-managed-it-boca-raton/  /service-area/palm-beach-county  301!
 /boca-raton-small-business-it-services/     /managed-it      301!
 /delray-beach-business-it-services/         /managed-it      301!
 /fort-pierce-small-business-it-services/    /managed-it      301!
 /port-st-lucie-small-business-it-services/  /managed-it      301!
-/it-support-palm-beach/               /managed-it            301!
-/it-support-in-royal-palm-beach/      /managed-it            301!
+/it-support-palm-beach/               /service-area/palm-beach-county            301!
+/it-support-in-royal-palm-beach/      /service-area/palm-beach-county            301!
+# Old Palm Beach County city pages -> county page (2026-12-19)
+/it-services/west-palm-beach/          /service-area/palm-beach-county  301!
+/it-services/west-palm-beach/*         /service-area/palm-beach-county  301!
+/it-services/boca-raton/               /service-area/palm-beach-county  301!
+/it-services/boca-raton/*              /service-area/palm-beach-county  301!
+/it-services/delray-beach/             /service-area/palm-beach-county  301!
+/it-services/delray-beach/*            /service-area/palm-beach-county  301!
+/it-services/boynton-beach/            /service-area/palm-beach-county  301!
+/it-services/boynton-beach/*           /service-area/palm-beach-county  301!
 /it-services/*                        /managed-it            301!
 
 # Retired city pages: cybersecurity and virus removal

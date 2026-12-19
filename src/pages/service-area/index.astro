@@ -1,0 +1,46 @@
+---
+// Service-area hub: remote support anywhere, onsite in five Florida counties (links to each county page).
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.js';
+import { pricing } from '../../data/pricing.js';
+import { areas } from '../../data/areas.js';
+
+const p = pricing;
+const money = (n) => `$${n.toFixed(0)}`;
+const title = 'IT Support Service Area: Treasure Coast & South Florida';
+const description = 'Remote managed IT anywhere in North America, with onsite support in Indian River, St. Lucie, Martin, Palm Beach and Broward Counties, Florida.';
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'Service area', url: '/service-area' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Service area</p>
+      <h1>IT support across the Treasure Coast and South Florida, and remote anywhere</h1>
+      <p class="lead">{site.remote}. Onsite support in five Florida counties, from Vero Beach to Fort Lauderdale.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/pricing">Get your price</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="quick-answer"><strong>Quick answer:</strong> Digital Tsunami supports small businesses and nonprofits remotely anywhere in North America ({money(p.remoteRate)} per device per month) and onsite in Indian River, St. Lucie, Martin, Palm Beach and Broward Counties, Florida ({money(p.onsiteRate)} per device per month).</p>
+      <h2>Onsite counties</h2>
+      <div class="grid grid-3" style="margin-top:1.5rem">
+        {areas.map((a) => (
+          <a class="card service-card" href={`/service-area/${a.slug}`}>
+            <h3>{a.county}</h3>
+            <p>{a.cities.slice(0, 5).join(', ')}{a.cities.length > 5 ? ' and more' : ''}</p>
+            <span class="more">IT services in {a.short} →</span>
+          </a>
+        ))}
+        <a class="card service-card" href="/managed-it">
+          <h3>Everywhere else</h3>
+          <p>Remote managed IT for offices anywhere in North America, with the same unlimited weekday support time.</p>
+          <span class="more">Managed IT services →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

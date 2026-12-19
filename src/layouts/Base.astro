@@ -1,6 +1,7 @@
 ---
 import { site, services, sisterSites } from '../data/site.js';
 import { cleanPath } from '../data/url.js';
+import { areas } from '../data/areas.js';
 import '../styles/global.css';
 
 const {
@@ -144,8 +145,8 @@ const jsonLd = {
         <div>
           <p class="foot-h">Hours</p>
           <p>{site.hours}<br />{site.afterHours}</p>
-          <p class="foot-h">Onsite service area</p>
-          <p>{site.serviceAreas.join(', ')}, Florida</p>
+          <p class="foot-h"><a href="/service-area">Onsite service area</a></p>
+          <p>{areas.map((a, i) => <>{i > 0 && ', '}<a href={`/service-area/${a.slug}`}>{a.county}</a></>)}, Florida</p>
           <p class="foot-h">Remote support</p>
           <p>Anywhere in North America</p>
           <p class="foot-h">Languages</p>
