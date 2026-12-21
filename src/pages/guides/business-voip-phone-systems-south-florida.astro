@@ -1,0 +1,162 @@
+---
+// Guide: business VoIP phone systems for South Florida small businesses (content plan, guide 2).
+// Old-site search "voip phone systems south florida" (302 impressions, position 14.5) and current VoIP queries.
+// Facts from outside sources are cited in the Sources list at the bottom. The seat price comes from src/data/pricing.js.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.js';
+import { pricing, onsiteCounties } from '../../data/pricing.js';
+
+const seat = `$${pricing.addOns.voip.price.toFixed(2)}`;
+const counties = `${onsiteCounties.slice(0, -1).join(', ')} and ${onsiteCounties.at(-1)} Counties`;
+const path = '/guides/business-voip-phone-systems-south-florida';
+const url = `${site.url}${path}`;
+const published = '2026-12-21';
+
+const title = 'Business VoIP Phone Systems: South Florida Guide';
+const description = 'How a business VoIP phone system works, what it needs from your network, 911 and hurricane planning, keeping your numbers, and what it costs per seat.';
+const h1 = 'Business VoIP phone systems for South Florida small businesses';
+
+const faqs = [
+  { q: 'What is a business VoIP phone system?', a: 'It is a phone system that carries calls over your internet connection instead of traditional phone lines. The system itself runs in the cloud, and your team answers calls on desk phones, computers or a mobile app, all on the same business numbers.' },
+  { q: 'Can we keep our existing business phone numbers?', a: 'Usually, yes. The FCC says you can keep your number when you switch providers and stay in the same geographic area, including moves between traditional, internet (VoIP) and wireless providers. Keep your old service active until the port is finished. An additional porting fee may apply.' },
+  { q: 'Does VoIP work during a power outage or hurricane?', a: 'Not on its own. The FCC notes that VoIP may not work if the power or internet connection goes down. Battery backup for your modem, router and network switch helps with short outages, and staff can keep answering the business number on the mobile app over cellular data, or you can forward calls to mobile phones.' },
+  { q: 'How much does a business VoIP system cost?', a: `Most providers charge per user (seat) per month. Our full-service cloud phone system is ${seat} per seat per month, with desk phone hardware quoted separately.` },
+  { q: 'Do you install VoIP outside South Florida?', a: `Yes. The system is cloud-based, so we set it up and support it remotely anywhere in North America. Onsite installation is available in ${counties}, Florida.` },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: published,
+  dateModified: published,
+  inLanguage: 'en-US',
+  image: `${site.url}/og-image.png`,
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#organization` },
+};
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'Services', url: '/services' }, { name: 'Business VoIP', url: '/voip' }, { name: 'Business VoIP guide', url: path }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Guide · Business VoIP</p>
+      <h1>{h1}</h1>
+      <p class="lead">How cloud phone systems work, what they need from your network, how to plan for 911 and hurricane season, and what to ask before you switch.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose guide">
+      <div class="quick-answer">
+        <p class="qa-label">Quick answer</p>
+        <p>A business VoIP phone system carries your calls over the internet instead of traditional phone lines. The system runs in the cloud, so there is no phone server in the office, and staff can answer the business number on a desk phone, a computer or a mobile app. For a South Florida business, the parts to get right are the network underneath it, 911 location details, and a plan for power and internet outages during hurricane season. You can usually keep your existing numbers.</p>
+      </div>
+
+      <h2>How a cloud phone system works</h2>
+      <p>With an old-style phone system, the lines came in from the phone company and a box in the closet routed calls to desk phones. With a cloud (hosted) VoIP system, the provider runs that switching in its data centers. Your phones connect to it over your internet connection, wherever they are.</p>
+      <p>That changes a few things for a small business:</p>
+      <ul class="ticks">
+        <li><strong>Nothing to maintain on site</strong> beyond the phones themselves</li>
+        <li><strong>One number, many devices.</strong> The same extension can ring a desk phone, a laptop and a mobile app</li>
+        <li><strong>Changes are settings, not service calls.</strong> Adding a seat for a new hire, changing business hours or recording a new greeting is done in software</li>
+        <li><strong>Remote and traveling staff</strong> make and take calls from the business number instead of their personal cell</li>
+      </ul>
+
+      <h2>Features worth expecting</h2>
+      <p>Most business VoIP plans include the features an office actually uses every day. Ours includes all of these:</p>
+      <ul class="ticks">
+        <li>Auto attendant ("press 1 for sales"), ring groups and business-hours routing</li>
+        <li>Voicemail delivered to email</li>
+        <li>Call queues, so incoming calls are shared across the team and answered in order</li>
+        <li>Business texting (SMS) from your business number</li>
+        <li>A conference bridge, toll-free numbers and fax without a fax machine</li>
+        <li>Video chat and file sharing for your team</li>
+        <li>SIP trunking if you want to keep an existing phone system</li>
+      </ul>
+      <p>The full list, with short demo videos, is on our <a href="/voip">business VoIP phone system</a> page.</p>
+
+      <h2>What VoIP needs from your network</h2>
+      <p>Call quality depends on the network more than on the phones. Choppy audio, one-way calls and dropped calls are almost always a network problem: an overloaded connection, a consumer-grade router, or Wi-Fi that drops out in the back office.</p>
+      <p>Before switching, have someone check three things:</p>
+      <ul class="ticks">
+        <li><strong>The internet connection</strong>: enough capacity for calls on top of everything else the office does, and steady rather than just fast</li>
+        <li><strong>The router or firewall</strong>: set to give voice traffic priority (often called quality of service, or QoS)</li>
+        <li><strong>Wired and wireless coverage</strong>: desk phones on reliable network ports, and Wi-Fi strong enough wherever people use softphones</li>
+      </ul>
+      <p>This is why we set up the phone system and the network it runs on together. See <a href="/network-wireless">network and Wi-Fi services</a>.</p>
+
+      <h2>911 on a business phone system</h2>
+      <p>Two federal rules apply to business phone systems with multiple lines. Under <strong>Kari's Law</strong>, staff must be able to dial 911 directly, without a prefix such as "9" for an outside line, and the system must notify a central location, such as the front desk, when someone does. Compliance has been required since February 16, 2020.</p>
+      <p><strong>RAY BAUM'S Act</strong> adds a requirement that 911 calls carry a "dispatchable location": the street address plus details such as the floor or suite, so responders know where to go.</p>
+      <p>The FCC also advises VoIP users to give their provider an accurate physical address, update it whenever they move, and make sure everyone in the office understands any limits of VoIP 911. During setup, make sure every office location, and every remote worker's address, is registered with the provider.</p>
+
+      <h2>Hurricane season: plan for outages</h2>
+      <p>NOAA's Atlantic hurricane season runs from June 1 through November 30. The FCC notes that VoIP service may not work during a power outage, or when the internet connection fails. A cloud phone system is actually well suited to storms, because the system itself is not in your office, but the office end needs a plan:</p>
+      <ul class="ticks">
+        <li><strong>Battery backup</strong> (a UPS) for the modem, router and the network switch that powers desk phones, to ride out short outages</li>
+        <li><strong>The mobile app</strong> on staff phones, so the business number keeps working over cellular data if the office is closed</li>
+        <li><strong>Call forwarding and routing</strong> set up in advance, so the main number can be pointed to mobile phones or another office in minutes</li>
+        <li><strong>An updated greeting</strong> ready to record if you close for a storm</li>
+      </ul>
+      <p>Phones are one part of storm readiness. Our <a href="/service-area">service-area pages</a> cover hurricane planning for your computers, data and network, and <a href="/backup-recovery">backup and recovery</a> covers getting systems back afterward.</p>
+
+      <h2>Keeping your phone numbers</h2>
+      <p>The FCC says that if you switch providers and stay in the same geographic area, you can keep your existing number, including between traditional, internet and wireless providers. Your old carrier cannot refuse to port a number because you owe it money, although you still owe the balance. Two practical tips from the FCC:</p>
+      <ul class="ticks">
+        <li><strong>Don't cancel your old service</strong> until the new service is up and the numbers have moved</li>
+        <li><strong>Check your current contract</strong> for early termination fees and any outstanding balance</li>
+      </ul>
+      <p>We handle the port and schedule the cutover so calls keep ringing through the switch. An additional fee may apply for number porting.</p>
+
+      <h2>What business VoIP costs</h2>
+      <p>Most providers charge per seat (per user) per month. When comparing quotes, check whether features such as call queues, texting and toll-free numbers are included or extra, whether setup and training are included, and who you call when something goes wrong.</p>
+      <p>Our full-service cloud phone system is <strong>{seat} per seat per month</strong>, with setup, training and ongoing changes handled by our team. Desk phone hardware is quoted separately, and staff can use the softphone app instead. You can add VoIP to a managed IT estimate in the <a href="/pricing">pricing calculator</a>.</p>
+
+      <h2>Questions to ask before you switch</h2>
+      <ul class="ticks">
+        <li>Which features are included in the per-seat price, and which cost extra?</li>
+        <li>Who checks our network for voice, and who fixes it if calls sound bad?</li>
+        <li>How is 911 set up for each office and remote worker?</li>
+        <li>What happens to our calls if the office loses power or internet?</li>
+        <li>Who handles porting our numbers, and what does it cost?</li>
+        <li>Do we talk to the people who set up the system, or a call center?</li>
+      </ul>
+
+      <h2>Remote setup anywhere, onsite in South Florida</h2>
+      <p>Because the system is in the cloud, we set up and support business VoIP remotely anywhere in North America. Onsite installation is available in {counties}, Florida, from Vero Beach and Port St. Lucie through Stuart, West Palm Beach and Boca Raton to Fort Lauderdale. Spanish-speaking staff are available for setup and training.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+
+      <div class="cta-band" style="margin-top:2.5rem">
+        <div>
+          <h2>Talk to us about your phones</h2>
+          <p>Tell us how many people answer calls and which numbers you have now, and we'll plan the switch.</p>
+        </div>
+        <a class="btn btn-light" href="/contact?service=voip">Get a VoIP quote</a>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="sources">
+        <li>FCC, <a href="https://www.fcc.gov/consumers/guides/voip-and-911-service" rel="noopener">VoIP and 911 Service</a></li>
+        <li>FCC, <a href="https://www.fcc.gov/mlts-911-requirements" rel="noopener">911 Requirements for Multi-line Telephone Systems</a> (Kari's Law and RAY BAUM'S Act)</li>
+        <li>FCC, <a href="https://www.fcc.gov/consumers/guides/porting-keeping-your-phone-number-when-you-change-providers" rel="noopener">Porting: Keeping Your Phone Number When You Change Providers</a></li>
+        <li>FCC, <a href="https://www.fcc.gov/consumers/guides/voice-over-internet-protocol-voip" rel="noopener">Voice Over Internet Protocol (VoIP)</a></li>
+        <li>NOAA Office of Response and Restoration, <a href="https://blog.response.restoration.noaa.gov/when-atlantic-hurricane-season" rel="noopener">When Is the Atlantic Hurricane Season?</a></li>
+      </ul>
+      <p class="note">Published {new Date(published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} by {site.name}.</p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Base>

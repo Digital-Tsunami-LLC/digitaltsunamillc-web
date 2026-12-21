@@ -90,6 +90,55 @@
 /sitemap.xml                                    /sitemap-index.xml     301!
 /sitemap_index.xml                              /sitemap-index.xml     301!
 
+# Added 2026-12-21: old WordPress blog posts that still returned 404 (seen in Bing Site Explorer and Search Console)
+/benefits-of-it-services-for-small-businesses/*                   /guides/managed-it-services-small-business  301!
+/benefits-of-it-services-for-small-businesses/                    /guides/managed-it-services-small-business  301!
+/7-reasons-you-need-managed-it-team/*                             /guides/managed-it-services-small-business  301!
+/7-reasons-you-need-managed-it-team/                              /guides/managed-it-services-small-business  301!
+/benefits-of-cloud-computing-for-local-businesses/*               /cloud-microsoft-365   301!
+/benefits-of-cloud-computing-for-local-businesses/                /cloud-microsoft-365   301!
+/how-to-ensure-a-seamless-hybrid-work-environment-for-your-team/* /cloud-microsoft-365   301!
+/how-to-ensure-a-seamless-hybrid-work-environment-for-your-team/  /cloud-microsoft-365   301!
+/4-tips-to-modernize-your-business/*                              /it-consulting         301!
+/4-tips-to-modernize-your-business/                               /it-consulting         301!
+/can-voip-technology-help-my-business/*                           /guides/business-voip-phone-systems-south-florida  301!
+/can-voip-technology-help-my-business/                            /guides/business-voip-phone-systems-south-florida  301!
+/why-your-business-needs-wireless-networking/*                    /network-wireless      301!
+/why-your-business-needs-wireless-networking/                     /network-wireless      301!
+/are-security-cameras-good-for-your-business/*                    /network-wireless      301!
+/are-security-cameras-good-for-your-business/                     /network-wireless      301!
+/5-reasons-your-south-florida-company-needs-ransomware-defense/*  https://dtcybersecurity.com/  301!
+/5-reasons-your-south-florida-company-needs-ransomware-defense/   https://dtcybersecurity.com/  301!
+/my-business-is-under-a-cyberattack-what-do-i-do/*                https://dtcybersecurity.com/  301!
+/my-business-is-under-a-cyberattack-what-do-i-do/                 https://dtcybersecurity.com/  301!
+/does-my-business-need-ransomware-protection/*                    https://dtcybersecurity.com/  301!
+/does-my-business-need-ransomware-protection/                     https://dtcybersecurity.com/  301!
+/6-signs-that-your-computer-has-spyware-installed/*               https://dtcybersecurity.com/  301!
+/6-signs-that-your-computer-has-spyware-installed/                https://dtcybersecurity.com/  301!
+/3-ways-ensure-your-business-ready-for-cyberattack/*              https://dtcybersecurity.com/  301!
+/3-ways-ensure-your-business-ready-for-cyberattack/               https://dtcybersecurity.com/  301!
+/should-your-business-have-ransomware-defense/*                   https://dtcybersecurity.com/  301!
+/should-your-business-have-ransomware-defense/                    https://dtcybersecurity.com/  301!
+/5-cybersecurity-tips-your-employees-need-to-follow/*             https://dtcybersecurity.com/  301!
+/5-cybersecurity-tips-your-employees-need-to-follow/              https://dtcybersecurity.com/  301!
+/the-5-keys-to-defending-your-company-digitally/*                 https://dtcybersecurity.com/  301!
+/the-5-keys-to-defending-your-company-digitally/                  https://dtcybersecurity.com/  301!
+# Old WordPress archive and comment-feed paths
+/comments/*                           /                      301!
+/category/*                           /                      301!
+/tag/*                                /                      301!
+/author/*                             /                      301!
+/2017/*                               /                      301!
+/2018/*                               /                      301!
+/2019/*                               /                      301!
+/2020/*                               /                      301!
+/2021/*                               /                      301!
+/2022/*                               /                      301!
+/2023/*                               /                      301!
+/2024/*                               /                      301!
+/2025/*                               /                      301!
+/2026/*                               /                      301!
+
 # Cybersecurity lives on DT Cyber Security (Will, 2026-12-12)
 /cybersecurity                                  https://dtcybersecurity.com/   301!
 /cybersecurity/*                                https://dtcybersecurity.com/   301!
