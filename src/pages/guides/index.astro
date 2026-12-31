@@ -1,0 +1,38 @@
+---
+// Guides index: every published guide (src/data/guides.js). Linked from the footer and the home page.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.js';
+import { guides } from '../../data/guides.js';
+
+const title = 'IT Guides for Small Businesses & Nonprofits';
+const description = 'Plain-English IT guides for small businesses and nonprofits on the Treasure Coast and beyond: managed IT, Microsoft 365 and business VoIP phone systems.';
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/guides/${g.slug}`, name: g.title })),
+};
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'Guides', url: '/guides' }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Guides</p>
+      <h1>IT guides for small businesses and nonprofits</h1>
+      <p class="lead">Straight answers to the questions owners and office managers ask us most, written by the team that does the work.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="grid grid-3">
+        {guides.map((g) => (
+          <a class="card service-card" href={`/guides/${g.slug}`}>
+            <h2 style="font-size:1.2rem">{g.title}</h2>
+            <p>{g.summary}</p>
+            <span class="more">Read the guide →</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:2rem">Have a question these don't answer? <a href="/contact">Ask us</a> or call <a href={site.phoneHref}>{site.phone}</a>. Spanish-speaking staff are available.</p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(listLd)} />
+</Base>
