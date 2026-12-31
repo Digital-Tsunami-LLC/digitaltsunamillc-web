@@ -17,7 +17,7 @@ const robots = noindex || !live ? 'noindex, nofollow' : 'index, follow';
 
 const fullTitle = title
   ? (title.length + site.name.length + 3 <= 62 ? `${title} | ${site.name}` : title)
-  : 'Small Business Managed IT & Cybersecurity | Digital Tsunami';
+  : 'Managed IT Services & IT Support in Port St. Lucie, FL';
 const path = cleanPath(Astro.url.pathname);
 const canonical = new URL(path, site.url).href;
 const isCurrent = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
@@ -132,7 +132,7 @@ const jsonLd = {
         <div>
           <p class="brand-foot">{site.name}</p>
           <p class="foot-tag">Riding the wave of technology…</p>
-          <p>Managed IT, cybersecurity and business technology for small businesses and nonprofits. Remote support anywhere; onsite in the Treasure Coast and South Florida.</p>
+          <p>Managed IT, IT support and business technology for small businesses and nonprofits. Based in Port St. Lucie, Florida. Remote support anywhere; onsite in the Treasure Coast and South Florida.</p>
           <address>
             <a href={site.phoneHref}>{site.phone}</a><br />
             <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -156,7 +156,7 @@ const jsonLd = {
           <p class="foot-h">Our other sites</p>
           <p>{sisterSites.map((s) => <><a href={s.url} rel="noopener">{s.name}</a><br /></>)}</p>
           <p class="foot-h">Company</p>
-          <p><a href="/">Home</a><br /><a href="/about">About</a><br /><a href="/contact">Contact</a><br /><a href="/privacy">Privacy</a><br /><a href={site.social.facebook} rel="noopener">Facebook</a></p>
+          <p><a href="/">Home</a><br /><a href="/about">About</a><br /><a href="/guides">Guides</a><br /><a href="/contact">Contact</a><br /><a href="/privacy">Privacy</a><br /><a href={site.social.facebook} rel="noopener">Facebook</a></p>
         </div>
       </div>
       <div class="wrap copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</div>

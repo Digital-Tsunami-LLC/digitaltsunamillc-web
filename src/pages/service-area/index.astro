@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site.js';
 import { pricing } from '../../data/pricing.js';
 import { areas } from '../../data/areas.js';
+import { headline } from '../../data/pricing.js';
 
 const p = pricing;
 const money = (n) => `$${n.toFixed(0)}`;
@@ -41,6 +42,25 @@ const description = 'Remote managed IT anywhere in North America, with onsite su
           <span class="more">Managed IT services →</span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap prose">
+      <h2>Based in Port St. Lucie</h2>
+      <p>Digital Tsunami is based in Port St. Lucie, in the middle of our onsite area, which runs from Vero Beach and Sebastian in Indian River County south through Fort Pierce, Stuart and the Palm Beaches to Fort Lauderdale. Inside those five counties, a technician can come to your office when a problem needs hands on the hardware: a failed switch, a new office setup, cabling or a server that won't start.</p>
+      <h2>Remote support first, onsite when you need it</h2>
+      <p>Most IT problems are fixed faster remotely: password resets, Microsoft 365 questions, printer and software issues, and updates. Every managed plan includes {headline.charAt(0).toLowerCase() + headline.slice(1)}, wherever your office is. Onsite plans add visits within the five counties, and contracted clients get 24/7/365 support with after-hours and weekend help at a discounted rate.</p>
+      <h2>What we support across the area</h2>
+      <ul class="ticks">
+        <li><a href="/managed-it">Managed IT services</a> and outsourced IT support</li>
+        <li><a href="/network-wireless">Business networks and Wi-Fi</a></li>
+        <li><a href="/cloud-microsoft-365">Microsoft 365 and cloud</a></li>
+        <li><a href="/backup-recovery">Backup and disaster recovery</a>, including hurricane-season planning</li>
+        <li><a href="/voip">Business VoIP phone systems</a></li>
+        <li><a href="/nonprofits">Nonprofit IT</a> at discounted rates</li>
+      </ul>
+      <p>Spanish-speaking staff are available. Call <a href={site.phoneHref}>{site.phone}</a> or <a href="/contact">send us a message</a>.</p>
     </div>
   </section>
 </Base>

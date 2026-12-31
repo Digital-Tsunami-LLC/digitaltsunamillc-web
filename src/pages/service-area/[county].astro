@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { site, services } from '../../data/site.js';
 import { pricing, headline } from '../../data/pricing.js';
 import { areas } from '../../data/areas.js';
+import { guides } from '../../data/guides.js';
 
 export function getStaticPaths() {
   return areas.map((a) => ({ params: { county: a.slug }, props: { a } }));
@@ -101,6 +102,11 @@ const serviceLd = {
         <div class="faq">
           {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
+
+        <h2>Guides for {a.short} County offices</h2>
+        <ul class="ticks">
+          {guides.map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}</a>: {g.summary}</li>)}
+        </ul>
 
         <h2>Other onsite counties</h2>
         <p>{others.map((o, i) => <>{i > 0 && ' · '}<a href={`/service-area/${o.slug}`}>{o.county}</a></>)} · <a href="/service-area">All service areas</a></p>
