@@ -1,0 +1,155 @@
+---
+// Guide: Microsoft 365 support for small businesses (content plan, guide 3).
+// Working target search "Microsoft 365 support for small business"; the plan's GoDaddy-to-Microsoft 365 migration idea.
+// Facts from outside sources are cited in the Sources list at the bottom. What our support includes comes from the
+// pricing "Included" list in the project plan and src/data/pricing.js.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.js';
+import { onsiteCounties } from '../../data/pricing.js';
+
+const counties = `${onsiteCounties.slice(0, -1).join(', ')} and ${onsiteCounties.at(-1)} Counties`;
+const path = '/guides/microsoft-365-support-small-business';
+const url = `${site.url}${path}`;
+const published = '2026-12-28';
+
+const title = 'Microsoft 365 Support for Small Business: A Guide';
+const description = 'What Microsoft 365 support covers for a small business: choosing plans, MFA and security defaults, moving off GoDaddy, backups and day-to-day admin.';
+const h1 = 'Microsoft 365 support for small businesses: a practical guide';
+
+const faqs = [
+  { q: 'What does Microsoft 365 support include?', a: 'Good support covers the whole account, not just password resets: setting up and removing users, licensing, email and domain (DNS) settings, Teams, SharePoint and OneDrive, sign-in security such as multifactor authentication, backups, and answering staff questions when something does not work.' },
+  { q: 'Which Microsoft 365 plan does a small business need?', a: 'Microsoft\'s Business plans are designed for organizations with up to 300 users. Business Basic does not include the desktop Office apps; Business Standard and Business Premium do. You can combine plans in one account, so each person can have the plan that fits their job.' },
+  { q: 'Do we need multifactor authentication (MFA)?', a: 'Yes. Microsoft says more than 99.9% of common identity-related attacks are stopped by using MFA and blocking legacy sign-ins. Its free security defaults turn on both, and they are enabled for new Microsoft 365 accounts when they are created.' },
+  { q: 'Can you move our Microsoft 365 away from GoDaddy?', a: 'Yes. Moving Microsoft 365 that was bought through GoDaddy to a direct Microsoft subscription is called defederation. Microsoft says to follow GoDaddy\'s official steps carefully, because unofficial methods can cause sign-in problems with SharePoint or mailboxes. We plan the move and handle it for you.' },
+  { q: 'Do you support Microsoft 365 outside Florida?', a: `Yes. Microsoft 365 is managed online, so we support it remotely anywhere in North America. Onsite help is available in ${counties}, Florida, and Spanish-speaking staff are available.` },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: published,
+  dateModified: published,
+  inLanguage: 'en-US',
+  image: `${site.url}/og-image.png`,
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#organization` },
+};
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'Services', url: '/services' }, { name: 'Cloud & Microsoft 365', url: '/cloud-microsoft-365' }, { name: 'Microsoft 365 guide', url: path }]}>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Guide · Microsoft 365</p>
+      <h1>{h1}</h1>
+      <p class="lead">What to look after in your Microsoft 365 account, which plan fits which people, how to lock down sign-ins, and how to move off GoDaddy without losing access.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose guide">
+      <div class="quick-answer">
+        <p class="qa-label">Quick answer</p>
+        <p>Microsoft 365 support for a small business means someone looks after the whole account: adding and removing users, choosing the right plan for each person, keeping email and domain settings correct, organizing Teams, SharePoint and OneDrive, protecting every sign-in with multifactor authentication, and keeping a backup you control. Microsoft runs the service; your business is still responsible for how its account is set up and secured. Most problems we see come from settings nobody revisited after the first day.</p>
+      </div>
+
+      <h2>What Microsoft runs, and what is still yours</h2>
+      <p>Microsoft keeps the servers, the software and the data centers running. Everything inside your account is up to you: who has access, which settings are on, how files are shared, and what happens when someone leaves. In a small business that job often falls to whoever set up email years ago, and the account drifts:</p>
+      <ul class="ticks">
+        <li><strong>Former employees</strong> still have active accounts, or their mailbox and files were deleted before anyone checked what was in them</li>
+        <li><strong>Licenses</strong> are paid for people who no longer work there, or everyone is on the same plan whether they need it or not</li>
+        <li><strong>Files</strong> live in one person's OneDrive, shared with "anyone with the link"</li>
+        <li><strong>Sign-in security</strong> was never turned on, or was switched off because it was "annoying"</li>
+      </ul>
+      <p>Support is about fixing these once and then keeping them fixed.</p>
+
+      <h2>Choosing the right plan for each person</h2>
+      <p>Microsoft's Business family of plans is designed for organizations with up to 300 users. Above that, Microsoft points you to its enterprise plans. Within the Business family, the main practical difference for most offices is the apps:</p>
+      <ul class="ticks">
+        <li><strong>Business Basic</strong>: email, Teams, SharePoint and OneDrive, with the Office apps on the web and mobile, but not the desktop apps</li>
+        <li><strong>Business Standard</strong>: everything in Basic, plus the desktop versions of Word, Excel, Outlook and the other Office apps</li>
+        <li><strong>Business Premium</strong>: everything in Standard, plus additional security and information-protection features</li>
+      </ul>
+      <p>You don't have to put everyone on the same plan. Microsoft lets you combine plans in a single account, so a warehouse worker who only needs email and Teams on a phone can be on Basic while the office staff are on Standard or Premium. Reviewing licenses once or twice a year usually finds money being spent on features nobody uses.</p>
+      <p>Eligible nonprofits can get Microsoft 365 at a discount; see our <a href="/nonprofits">nonprofit IT services</a>.</p>
+
+      <h2>Protect every sign-in first</h2>
+      <p>If you do one thing in Microsoft 365 this year, make sure every account uses multifactor authentication (MFA). Microsoft says that, based on what it has seen, "more than 99.9% of those common identity-related attacks are stopped" by MFA together with blocking older sign-in methods.</p>
+      <p>Microsoft's <strong>security defaults</strong> are a free, built-in way to get there. They require everyone to register for MFA, require administrators to use it, and block legacy authentication, the older sign-in methods that can't do MFA. Microsoft turns security defaults on for new accounts when they are created, but older accounts, and accounts where someone turned them off, may not have them. Organizations with Microsoft Entra ID P1 or P2 licenses usually use more detailed sign-in policies (conditional access) instead.</p>
+      <p>Before changing any of this, check that every person, including the owner, has registered an authenticator app or phone. Microsoft warns that disabling sign-in methods while security defaults are on can lock you out of your own account.</p>
+
+      <h2>Moving Microsoft 365 away from GoDaddy</h2>
+      <p>Many small businesses first got Microsoft 365 email through GoDaddy when they registered their domain. Moving that account to a direct Microsoft subscription, so you can manage it in Microsoft's own admin center, is called <strong>defederation</strong>.</p>
+      <p>Microsoft's guidance is short: follow GoDaddy's official documentation, and follow the steps carefully. It warns that using unofficial resources can affect your ability to sign in to services such as SharePoint or your mailbox. In practice, a smooth move means:</p>
+      <ul class="ticks">
+        <li>Listing every mailbox, shared mailbox and distribution list, and who uses each</li>
+        <li>Confirming an administrator account you control, with MFA, before anything changes</li>
+        <li>Having new Microsoft licenses ready so nobody is left without email</li>
+        <li>Checking your domain's DNS records (mail, sign-in and email-security records) after the move</li>
+        <li>Scheduling the change outside business hours and telling staff what to expect</li>
+      </ul>
+      <p>The same planning applies when moving from Google Workspace, an old on-premises email server or another Microsoft 365 account. See <a href="/cloud-microsoft-365">Microsoft 365 and cloud services</a> for the migrations we handle.</p>
+
+      <h2>Keep a backup you control</h2>
+      <p>Microsoft keeps the service running, but a deleted folder, a departing employee's cleanup or ransomware that syncs into OneDrive can still cost you files and email. CISA's backup guidance for small businesses recommends the 3-2-1 rule: three copies of important data, on two different types of storage, with one copy offsite. A separate Microsoft 365 backup gives you copies you control and can restore from. Our <a href="/backup-recovery">backup and disaster recovery</a> service includes Microsoft 365 backup.</p>
+
+      <h2>Day-to-day Microsoft 365 administration</h2>
+      <p>Most of the work is routine, and it is what keeps the account from drifting again:</p>
+      <ul class="ticks">
+        <li><strong>New hires</strong>: account, license, mailbox, Teams and SharePoint access, and MFA set up before their first day</li>
+        <li><strong>Departures</strong>: sign-in blocked the same day, mailbox and files handed to the right person, license removed</li>
+        <li><strong>SharePoint and Teams</strong>: shared files organized by team or department, with sharing set to who actually needs it</li>
+        <li><strong>Domain and DNS settings</strong> for email kept correct when anything changes</li>
+        <li><strong>Add-ons</strong> such as extra storage or phone features added only when needed</li>
+        <li><strong>Questions</strong> from staff answered by someone who knows how your account is set up</li>
+      </ul>
+
+      <h2>What our Microsoft 365 support includes</h2>
+      <p>Microsoft 365 management is part of our <a href="/managed-it">managed IT services</a>. It includes Microsoft 365 managed to Microsoft's best practices, user setup and disabling, SharePoint setup and management, DNS management for Microsoft 365, Microsoft 365 add-ons as needed, and limited AI integration for Microsoft 365. Managed IT clients get unlimited support time Monday to Friday, 9:00 AM to 5:00 PM. You can build an estimate in the <a href="/pricing">pricing calculator</a>.</p>
+
+      <h2>Questions to ask a Microsoft 365 support provider</h2>
+      <ul class="ticks">
+        <li>Will you check that every account, including ours, uses MFA?</li>
+        <li>How do you handle new hires and departures, and how fast?</li>
+        <li>Will you review our licenses and tell us what we don't need?</li>
+        <li>How is our Microsoft 365 data backed up, and have you tested a restore?</li>
+        <li>Who holds the administrator accounts, and will we always have access?</li>
+        <li>Do we talk to the people who manage our account, or a call center?</li>
+      </ul>
+
+      <h2>Remote support anywhere, onsite in South Florida</h2>
+      <p>Microsoft 365 is managed online, so we support it remotely anywhere in North America. Onsite help is available in {counties}, Florida, from Vero Beach and Port St. Lucie through Stuart, West Palm Beach and Boca Raton to Fort Lauderdale. Spanish-speaking staff are available.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+
+      <div class="cta-band" style="margin-top:2.5rem">
+        <div>
+          <h2>Get your Microsoft 365 checked</h2>
+          <p>Tell us how many people use Microsoft 365 and where you bought it, and we'll review the setup with you.</p>
+        </div>
+        <a class="btn btn-light" href="/contact?service=cloud-microsoft-365">Talk to us about Microsoft 365</a>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="sources">
+        <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-plan-options" rel="noopener">Microsoft 365 and Office 365 plan options</a></li>
+        <li>Microsoft Learn, <a href="https://learn.microsoft.com/entra/fundamentals/security-defaults" rel="noopener">Security defaults in Microsoft Entra ID</a></li>
+        <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/godaddy-defederation-process?view=o365-worldwide" rel="noopener">GoDaddy defederation process</a></li>
+        <li>CISA, <a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" rel="noopener">Back Up Business Data</a></li>
+      </ul>
+      <p class="note">Published {new Date(published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} by {site.name}.</p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</Base>
